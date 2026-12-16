@@ -268,21 +268,21 @@
 
       <div id="tab-mac" class="tab-panel active">
         <ol class="steps">
-          <li>Install <a href="https://apps.apple.com/app/stosvpn/id6744003051" target="_blank">StosVPN</a> on your iPhone from the App Store.</li>
+          <li>Install <a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank">WireGuard</a> on your iPhone from the App Store and import <strong>SideStore.conf</strong> from <a href="https://sidestore.io/" target="_blank">sidestore.io</a>.</li>
           <li>On your Mac, download <a href="https://sidestore.io/" target="_blank">SideStore</a> (AltServer + SideStore.ipa) and connect your iPhone via USB.</li>
           <li>Hold <strong>Option (⌥)</strong> and click AltServer → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong> using your free Apple ID.</li>
           <li>Generate your pairing file on Mac using SideStore's pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Turn on <strong>StosVPN</strong>, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
         </ol>
       </div>
 
       <div id="tab-win" class="tab-panel">
         <ol class="steps">
-          <li>Install <a href="https://apps.apple.com/app/stosvpn/id6744003051" target="_blank">StosVPN</a> on your iPhone from the App Store.</li>
+          <li>Install <a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank">WireGuard</a> on your iPhone from the App Store and import <strong>SideStore.conf</strong> from <a href="https://sidestore.io/" target="_blank">sidestore.io</a>.</li>
           <li>On Windows, install <strong>iTunes</strong> and <strong>iCloud</strong> (from Apple's site, not Microsoft Store), plus <a href="https://sidestore.io/" target="_blank">SideStore</a> (AltServer + SideStore.ipa).</li>
           <li>Connect your iPhone via USB, hold <strong>Shift</strong>, click AltServer in the system tray → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong>.</li>
           <li>Generate your pairing file with SideStore's Windows pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Turn on <strong>StosVPN</strong>, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
         </ol>
       </div>
     </section>
@@ -292,9 +292,9 @@
       <ol class="steps">
         <li>Open Apple's <strong>Shortcuts</strong> app → <strong>Automation</strong> → <strong>+</strong> → <strong>New Automation</strong>.</li>
         <li>Choose <strong>Charger (Is Connected)</strong> or <strong>Time of Day</strong> (e.g., 3:00 AM every 3 days) and select <strong>Run Immediately</strong>.</li>
-        <li>Add action: <strong>Set VPN</strong> → Turn <strong>StosVPN On</strong>.</li>
-        <li>Add action: <strong>SideStore</strong> → <strong>Refresh All Apps</strong>.</li>
-        <li><em>(Optional)</em> Add <strong>Wait 30 seconds</strong> → <strong>Set VPN (StosVPN Off)</strong>. Your apps will now auto-refresh and auto-update over Wi-Fi!</li>
+        <li>Add action: <strong>Set VPN</strong> → Turn <strong>WireGuard (SideStore) On</strong>.</li>
+        <li>Add action: <strong>SideStore</strong> → <strong>Refresh All Apps</strong> (requires Wi-Fi).</li>
+        <li><em>(Optional)</em> Add <strong>Wait 30 seconds</strong> → <strong>Set VPN (WireGuard Off)</strong>. Your apps will now auto-refresh and auto-update over Wi-Fi!</li>
       </ol>
     </section>
 
