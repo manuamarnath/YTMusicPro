@@ -8,8 +8,14 @@ static BOOL YTMUTheme(NSString *key) {
     return [dict[key] boolValue];
 }
 
+static NSInteger YTMUActiveThemeMode(void) {
+    NSDictionary *dict = [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"];
+    return dict[@"themeMode"] ? [dict[@"themeMode"] integerValue] : 0;
+}
+
 static BOOL isCustomPlayerThemeEnabled(void) {
-    return YTMUTheme(@"YTMUltimateIsEnabled") && YTMUTheme(@"customPlayerTheme");
+    NSInteger mode = YTMUActiveThemeMode();
+    return YTMUTheme(@"YTMUltimateIsEnabled") && (YTMUTheme(@"customPlayerTheme") || mode == 0 || mode == 1);
 }
 
 static UIImage *YTMProPlayerIcon(NSString *name) {
@@ -37,10 +43,14 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
 %hook YTMNowPlayingView
 - (void)layoutSubviews {
     %orig;
-    if (!isCustomPlayerThemeEnabled()) return;
-
     NSInteger bgTag = 9091;
     UIImageView *bgView = [self viewWithTag:bgTag];
+
+    if (!isCustomPlayerThemeEnabled()) {
+        if (bgView) bgView.hidden = YES;
+        return;
+    }
+
     if (!bgView) {
         UIImage *texture = YTMProBackgroundTexture();
         if (texture) {
@@ -48,13 +58,14 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
             bgView.tag = bgTag;
             bgView.contentMode = UIViewContentModeScaleAspectFill;
             bgView.clipsToBounds = YES;
-            bgView.alpha = 0.35;
             bgView.userInteractionEnabled = NO;
             bgView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
             [self insertSubview:bgView atIndex:0];
         }
     }
     if (bgView) {
+        bgView.hidden = NO;
+        bgView.alpha = (YTMUActiveThemeMode() == 1) ? 0.22 : 0.35;
         bgView.frame = self.bounds;
     }
 }
@@ -90,8 +101,11 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
 
 %ctor {
     NSMutableDictionary *dict = [NSMutableDictionary dictionaryWithDictionary:[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"]];
+    if (dict[@"themeMode"] == nil) {
+        [dict setObject:@(0) forKey:@"themeMode"];
+    }
     if (dict[@"customPlayerTheme"] == nil) {
         [dict setObject:@(1) forKey:@"customPlayerTheme"];
-        [[NSUserDefaults standardUserDefaults] setObject:dict forKey:@"YTMUltimate"];
     }
+    [[NSUserDefaults standardUserDefaults] setObject:dict forKey:@"YTMUltimate"];
 }

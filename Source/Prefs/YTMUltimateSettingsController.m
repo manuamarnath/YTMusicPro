@@ -23,14 +23,22 @@
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
 
-    NSString *bgPath = [NSBundle.ytmu_defaultBundle pathForResource:@"bg_texture" ofType:@"jpg"];
-    if (bgPath) {
-        UIImageView *bgView = [[UIImageView alloc] initWithImage:[UIImage imageWithContentsOfFile:bgPath]];
-        bgView.contentMode = UIViewContentModeScaleAspectFill;
-        bgView.clipsToBounds = YES;
-        bgView.alpha = 0.45;
+    NSDictionary *ytmDict = [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"];
+    NSInteger themeMode = ytmDict[@"themeMode"] ? [ytmDict[@"themeMode"] integerValue] : 0;
+    BOOL customThemeOn = [ytmDict[@"YTMUltimateIsEnabled"] boolValue] && ([ytmDict[@"customPlayerTheme"] boolValue] || themeMode == 0 || themeMode == 1);
+
+    if (customThemeOn) {
+        NSString *bgPath = [NSBundle.ytmu_defaultBundle pathForResource:@"bg_texture" ofType:@"jpg"];
+        if (bgPath) {
+            UIImageView *bgView = [[UIImageView alloc] initWithImage:[UIImage imageWithContentsOfFile:bgPath]];
+            bgView.contentMode = UIViewContentModeScaleAspectFill;
+            bgView.clipsToBounds = YES;
+            bgView.alpha = (themeMode == 1) ? 0.25 : 0.45;
+            self.tableView.backgroundColor = [UIColor blackColor];
+            self.tableView.backgroundView = bgView;
+        }
+    } else if (themeMode == 2) {
         self.tableView.backgroundColor = [UIColor blackColor];
-        self.tableView.backgroundView = bgView;
     }
 
     [self.view addSubview:self.tableView];

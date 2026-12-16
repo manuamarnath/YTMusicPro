@@ -5,9 +5,30 @@ static BOOL YTMU(NSString *key) {
     return [YTMUltimateDict[key] boolValue];
 }
 
-static BOOL isOLEDTheme(void) {
-    return YTMU(@"YTMUltimateIsEnabled") && YTMU(@"oledTheme");
+static NSInteger YTMUThemeMode(void) {
+    NSDictionary *YTMUltimateDict = [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"];
+    return YTMUltimateDict[@"themeMode"] ? [YTMUltimateDict[@"themeMode"] integerValue] : 0;
 }
+
+static BOOL isOLEDTheme(void) {
+    NSInteger mode = YTMUThemeMode();
+    return YTMU(@"YTMUltimateIsEnabled") && (YTMU(@"oledTheme") || mode == 1 || mode == 2);
+}
+
+%hook UIWindow
+- (void)makeKeyAndVisible {
+    %orig;
+    if (!YTMU(@"YTMUltimateIsEnabled")) return;
+    if (@available(iOS 13.0, *)) {
+        NSInteger mode = YTMUThemeMode();
+        if (mode == 4) {
+            self.overrideUserInterfaceStyle = UIUserInterfaceStyleLight;
+        } else {
+            self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+        }
+    }
+}
+%end
 
 static BOOL isOLEDKeyboard() {
     return YTMU(@"YTMUltimateIsEnabled") && YTMU(@"oledKeyboard");
