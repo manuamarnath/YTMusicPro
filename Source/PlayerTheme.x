@@ -134,17 +134,52 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
         YTMProApplyButtonIcon(self.nextButton, @"next");
     }
 
-    if ([self respondsToSelector:@selector(playPauseButton)]) {
+    UIButton *ppBtn = nil;
+    for (NSString *key in @[@"playPauseButton", @"_playPauseButton", @"playButton", @"_playButton"]) {
         @try {
-            UIButton *ppBtn = [self valueForKey:@"playPauseButton"];
-            if ([ppBtn isKindOfClass:[UIButton class]]) {
-                UIImage *playImg = YTMProPlayerIcon(@"play");
-                UIImage *pauseImg = YTMProPlayerIcon(@"pause");
-                if (playImg) [ppBtn setImage:playImg forState:UIControlStateNormal];
-                if (pauseImg) [ppBtn setImage:pauseImg forState:UIControlStateSelected];
-                ppBtn.imageView.contentMode = UIViewContentModeScaleAspectFit;
+            id candidate = [self valueForKey:key];
+            if ([candidate isKindOfClass:[UIButton class]]) {
+                ppBtn = (UIButton *)candidate;
+                break;
             }
         } @catch (NSException *ignored) {}
+    }
+
+    // Fallback: locate the center UIButton between prevButton and nextButton
+    if (!ppBtn && self.prevButton && self.nextButton) {
+        CGFloat minX = MIN(self.prevButton.center.x, self.nextButton.center.x);
+        CGFloat maxX = MAX(self.prevButton.center.x, self.nextButton.center.x);
+        for (UIView *sub in self.subviews) {
+            if ([sub isKindOfClass:[UIButton class]] && sub != self.prevButton && sub != self.nextButton) {
+                if (sub.center.x > minX && sub.center.x < maxX) {
+                    ppBtn = (UIButton *)sub;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (ppBtn) {
+        NSString *a11y = ppBtn.accessibilityLabel.lowercaseString ?: @"";
+        BOOL isPlayingState = [a11y containsString:@"pause"] || ppBtn.isSelected;
+        UIImage *targetImg = YTMProPlayerIcon(isPlayingState ? @"pause" : @"play");
+        if (targetImg) {
+            for (UIView *sub in ppBtn.subviews) {
+                if (sub.tag != 9095) sub.alpha = 0.0;
+            }
+            UIImageView *overlay = [ppBtn viewWithTag:9095];
+            if (!overlay) {
+                overlay = [[UIImageView alloc] initWithFrame:CGRectInset(ppBtn.bounds, 6, 6)];
+                overlay.tag = 9095;
+                overlay.contentMode = UIViewContentModeScaleAspectFit;
+                overlay.userInteractionEnabled = NO;
+                overlay.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+                [ppBtn addSubview:overlay];
+            }
+            overlay.frame = CGRectInset(ppBtn.bounds, 6, 6);
+            overlay.image = targetImg;
+            [ppBtn bringSubviewToFront:overlay];
+        }
     }
 
     NSArray *optionalBindings = @[

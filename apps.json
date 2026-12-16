@@ -20,6 +20,13 @@
       ],
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-16",
+          "localizedDescription": "v1.0.4: Custom Play/Pause icon overlay fix for YouTube Music player controls.",
+          "downloadURL": "https://github.com/manuamarnath/YTMusicPro/releases/download/v1.0.4/YTMusicPro.ipa",
+          "size": 109327138
+        },
+        {
           "version": "1.0.3",
           "date": "2026-12-16",
           "localizedDescription": "v1.0.3: 5-Band Graphic EQ, Crossfade, Notch/Dynamic Island Glow & Ticker, Hide Home Indicator, Spinning Vinyl, Swipe Gestures, Accent Color Picker, Custom Splash & YTMusicPro Header Logo.",
