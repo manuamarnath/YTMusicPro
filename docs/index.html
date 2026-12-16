@@ -464,32 +464,98 @@
     }
     .footer-links a:hover { color: var(--crimson-bright); }
 
-    /* Floating Audio Mute Button */
-    .audio-fab {
+    /* Floating Mini Audio Player */
+    .mini-player {
       position: fixed;
-      right: 18px;
-      bottom: 20px;
+      right: 16px;
+      bottom: 18px;
       z-index: 50;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(16, 10, 11, 0.9);
+      width: 248px;
+      background: rgba(14, 8, 9, 0.92);
       border: 1px solid var(--border);
-      color: var(--bone);
+      border-radius: 14px;
+      padding: 10px 12px 12px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(183, 28, 28, 0.24);
+      overflow: hidden;
+    }
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 68, 68, 0.5);
+      background: linear-gradient(135deg, #c62828, #6e0c0c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .mini-btn:active { transform: scale(0.94); }
+    .mini-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .mini-title {
       font-size: 12.5px;
       font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(183, 28, 28, 0.25);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      color: var(--bone);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .audio-fab:hover {
-      transform: translateY(-2px);
-      border-color: var(--crimson-bright);
+    .mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
     }
-    .audio-fab svg { color: var(--crimson-bright); flex-shrink: 0; }
+    .synchro-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .synchro-bars span {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--crimson-bright);
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+    .mini-player.playing .synchro-bars span {
+      opacity: 1;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .mini-player.playing .synchro-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .mini-player.playing .synchro-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .mini-player.playing .synchro-bars span:nth-child(4) { animation-delay: 0.45s; }
+    .mini-player.playing .synchro-bars span:nth-child(5) { animation-delay: 0.2s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .synchro-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #6e0c0c, #ff4444, #6e0c0c);
+      opacity: 0.45;
+    }
+    .mini-player.playing .synchro-track {
+      opacity: 0.95;
+      box-shadow: 0 0 8px rgba(255, 68, 68, 0.7);
+    }
 
     /* Scroll Reveal */
     .reveal {
@@ -517,10 +583,21 @@
 <body>
   <div class="ambient-overlay"></div>
   <audio id="bg-music" src="./assets/enigma-sadness.mp3" loop preload="auto"></audio>
-  <button id="audio-toggle" class="audio-fab" type="button" onclick="toggleAudio()" aria-label="Toggle sound">
-    <svg id="audio-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-    <span id="audio-label">Play Audio</span>
-  </button>
+  <div id="mini-player" class="mini-player">
+    <div class="mini-row">
+      <button id="audio-toggle" class="mini-btn" type="button" onclick="toggleAudio()" aria-label="Play or mute audio">
+        <svg id="audio-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </button>
+      <div class="mini-meta">
+        <div class="mini-title">Enigma — Sadness</div>
+        <div id="audio-label" class="mini-sub">Click to play • Loop</div>
+      </div>
+      <div class="synchro-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="synchro-track" aria-hidden="true"></div>
+  </div>
 
   <main class="container">
     <section class="hero reveal">
@@ -744,17 +821,21 @@
     bgMusic.volume = 0.45;
 
     function updateAudioUI() {
+      const player = document.getElementById('mini-player');
       const icon = document.getElementById('audio-icon');
       const label = document.getElementById('audio-label');
       if (isMuted) {
-        label.textContent = 'Muted';
-        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+        player.classList.remove('playing');
+        label.textContent = 'Muted • Click to unmute';
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2"/><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2"/>';
       } else if (bgMusic.paused) {
-        label.textContent = 'Play Audio';
-        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>';
+        player.classList.remove('playing');
+        label.textContent = 'Click to play • Loop';
+        icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>';
       } else {
-        label.textContent = 'Mute';
-        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+        player.classList.add('playing');
+        label.textContent = 'Playing • Loop';
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2"/>';
       }
     }
 
