@@ -464,20 +464,20 @@
     }
     .footer-links a:hover { color: var(--crimson-bright); }
 
-    /* Floating Mini Audio Player */
+    /* Inline Hero Mini Audio Player */
     .mini-player {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      z-index: 50;
-      width: 248px;
-      background: rgba(14, 8, 9, 0.92);
+      position: relative;
+      margin: 18px auto 0;
+      width: 100%;
+      max-width: 360px;
+      background: rgba(12, 6, 7, 0.78);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px 12px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(183, 28, 28, 0.24);
+      padding: 10px 14px 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(183, 28, 28, 0.2);
       overflow: hidden;
+      text-align: left;
     }
     .mini-row {
       display: flex;
@@ -583,21 +583,6 @@
 <body>
   <div class="ambient-overlay"></div>
   <audio id="bg-music" src="./assets/enigma-sadness.mp3" loop preload="auto"></audio>
-  <div id="mini-player" class="mini-player">
-    <div class="mini-row">
-      <button id="audio-toggle" class="mini-btn" type="button" onclick="toggleAudio()" aria-label="Play or mute audio">
-        <svg id="audio-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-      </button>
-      <div class="mini-meta">
-        <div class="mini-title">Enigma — Sadness</div>
-        <div id="audio-label" class="mini-sub">Click to play • Loop</div>
-      </div>
-      <div class="synchro-bars" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-    </div>
-    <div class="synchro-track" aria-hidden="true"></div>
-  </div>
 
   <main class="container">
     <section class="hero reveal">
@@ -622,6 +607,22 @@
       </div>
 
       <p class="sub">Ad-free YouTube Music for iOS with Background Playback, SponsorBlock, 5-way Theme Mode, and an In-App Update Tracker.</p>
+
+      <div id="mini-player" class="mini-player">
+        <div class="mini-row">
+          <button id="audio-toggle" class="mini-btn" type="button" onclick="toggleAudio()" aria-label="Play or mute audio">
+            <svg id="audio-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <div class="mini-meta">
+            <div class="mini-title">Enigma — Sadness</div>
+            <div id="audio-label" class="mini-sub">Click to play • Loop</div>
+          </div>
+          <div class="synchro-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="synchro-track" aria-hidden="true"></div>
+      </div>
 
       <div class="buttons">
         <button id="open-installer" class="btn primary" type="button" onclick="revealInstaller()">
