@@ -1,0 +1,11 @@
+Package: com.manuamarnath.ytmusicpro
+Name: YTMusicPro
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: YouTube Music Pro - Ad-free, Background Playback & SponsorBlock
+Maintainer: manuamarnath
+Author: manuamarnath
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
+Icon: https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/icon.png
+SileoDepiction: https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/depiction.json
