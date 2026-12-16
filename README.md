@@ -39,7 +39,7 @@
 </p>
 
 ## Easy Installer & Auto-Updates
-- **One-Tap iPhone Installer Page:** [manuamarnath.github.io/YTMusicPro](https://manuamarnath.github.io/YTMusicPro/) *(SideStore, AltStore, TrollStore, and Direct `.ipa`)*
+- **One-Tap iPhone Installer & Mac/Windows Guide:** [manuamarnath.github.io/YTMusicPro](https://manuamarnath.github.io/YTMusicPro/) *(SideStore, AltStore, TrollStore, Direct `.ipa`, plus Mac/Windows setup & Shortcuts auto-refresh guide)*
 - **AltStore / SideStore Source (Auto-Updates):**
   `https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json`
 - **Direct IPA Download:** [YTMusicPro.ipa (Latest Release)](https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa)
