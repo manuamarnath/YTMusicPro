@@ -20,6 +20,13 @@
       ],
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-16",
+          "localizedDescription": "v1.0.5: Removed white ring behind Play/Pause button, fixed custom Repeat icon, and repositioned LRC & equalizer bar cleanly.",
+          "downloadURL": "https://github.com/manuamarnath/YTMusicPro/releases/download/v1.0.5/YTMusicPro.ipa",
+          "size": 109326971
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-16",
           "localizedDescription": "v1.0.4: Custom Play/Pause icon overlay fix for YouTube Music player controls.",

@@ -93,8 +93,8 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
         eqStrip.hidden = !eqActive;
         if (eqActive) {
             CGFloat stripW = MIN(self.bounds.size.width - 56.0, 320.0);
-            CGFloat stripH = 14.0;
-            CGFloat yPos = self.playerControlsView ? MAX(20.0, self.playerControlsView.frame.origin.y - 24.0) : (self.bounds.size.height * 0.68);
+            CGFloat stripH = 12.0;
+            CGFloat yPos = self.playerControlsView ? MAX(20.0, self.playerControlsView.frame.origin.y - 14.0) : (self.bounds.size.height * 0.72);
             eqStrip.frame = CGRectMake((self.bounds.size.width - stripW) / 2.0, yPos, stripW, stripH);
 
             UIColor *accent = [YTMProAccentColor() colorWithAlphaComponent:0.85];
@@ -160,6 +160,8 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
     }
 
     if (ppBtn) {
+        ppBtn.backgroundColor = [UIColor clearColor];
+        ppBtn.layer.backgroundColor = [UIColor clearColor].CGColor;
         NSString *a11y = ppBtn.accessibilityLabel.lowercaseString ?: @"";
         BOOL isPlayingState = [a11y containsString:@"pause"] || ppBtn.isSelected;
         UIImage *targetImg = YTMProPlayerIcon(isPlayingState ? @"pause" : @"play");
@@ -169,16 +171,26 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
             }
             UIImageView *overlay = [ppBtn viewWithTag:9095];
             if (!overlay) {
-                overlay = [[UIImageView alloc] initWithFrame:CGRectInset(ppBtn.bounds, 6, 6)];
+                overlay = [[UIImageView alloc] initWithFrame:CGRectInset(ppBtn.bounds, 1, 1)];
                 overlay.tag = 9095;
                 overlay.contentMode = UIViewContentModeScaleAspectFit;
                 overlay.userInteractionEnabled = NO;
                 overlay.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
                 [ppBtn addSubview:overlay];
             }
-            overlay.frame = CGRectInset(ppBtn.bounds, 6, 6);
+            overlay.frame = CGRectInset(ppBtn.bounds, 1, 1);
             overlay.image = targetImg;
             [ppBtn bringSubviewToFront:overlay];
+        }
+    }
+
+    // Locate rightmost Repeat button if KVC key differs
+    if (self.nextButton) {
+        for (UIView *sub in self.subviews) {
+            if ([sub isKindOfClass:[UIButton class]] && sub != self.nextButton && sub.center.x > self.nextButton.center.x + 10.0) {
+                YTMProApplyButtonIcon((UIButton *)sub, @"repeat");
+                break;
+            }
         }
     }
 

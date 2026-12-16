@@ -185,7 +185,7 @@ static NSString *gCurrentDislikesText = nil;
     NSString *label = gCurrentDislikesText.length ? [NSString stringWithFormat:@"LRC • %@", gCurrentDislikesText] : @"LRC";
     [lrcBtn setTitle:label forState:UIControlStateNormal];
     [lrcBtn sizeToFit];
-    lrcBtn.frame = CGRectMake(18.0, 56.0, lrcBtn.frame.size.width, 26.0);
+    lrcBtn.frame = CGRectMake(56.0, 12.0, lrcBtn.frame.size.width, 26.0);
     [self bringSubviewToFront:lrcBtn];
 }
 
