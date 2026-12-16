@@ -45,9 +45,11 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
     %orig;
     NSInteger bgTag = 9091;
     UIImageView *bgView = [self viewWithTag:bgTag];
+    UIView *eqStrip = [self viewWithTag:9092];
 
     if (!isCustomPlayerThemeEnabled()) {
         if (bgView) bgView.hidden = YES;
+        if (eqStrip) eqStrip.hidden = YES;
         return;
     }
 
@@ -68,6 +70,51 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
         bgView.alpha = (YTMUActiveThemeMode() == 1) ? 0.22 : 0.35;
         bgView.frame = self.bounds;
     }
+
+    NSInteger eqTag = 9092;
+    if (!eqStrip) {
+        eqStrip = [[UIView alloc] initWithFrame:CGRectZero];
+        eqStrip.tag = eqTag;
+        eqStrip.userInteractionEnabled = NO;
+
+        NSInteger barCount = 24;
+        for (NSInteger i = 0; i < barCount; i++) {
+            CALayer *bar = [CALayer layer];
+            bar.backgroundColor = [UIColor colorWithRed:220/255.0 green:42/255.0 blue:42/255.0 alpha:0.85].CGColor;
+            bar.cornerRadius = 1.5;
+            [eqStrip.layer addSublayer:bar];
+        }
+        [self addSubview:eqStrip];
+    }
+
+    if (eqStrip) {
+        eqStrip.hidden = NO;
+        CGFloat stripW = MIN(self.bounds.size.width - 56.0, 320.0);
+        CGFloat stripH = 14.0;
+        CGFloat yPos = self.playerControlsView ? MAX(20.0, self.playerControlsView.frame.origin.y - 24.0) : (self.bounds.size.height * 0.68);
+        eqStrip.frame = CGRectMake((self.bounds.size.width - stripW) / 2.0, yPos, stripW, stripH);
+
+        NSArray<CALayer *> *bars = eqStrip.layer.sublayers;
+        NSInteger count = bars.count;
+        if (count > 0) {
+            CGFloat gap = 3.0;
+            CGFloat barW = (stripW - gap * (count - 1)) / count;
+            for (NSInteger i = 0; i < count; i++) {
+                CALayer *bar = bars[i];
+                bar.frame = CGRectMake(i * (barW + gap), stripH - 4.0, barW, 4.0);
+                if (![bar animationForKey:@"ytmProEq"]) {
+                    CABasicAnimation *anim = [CABasicAnimation animationWithKeyPath:@"bounds.size.height"];
+                    anim.fromValue = @(3.0);
+                    anim.toValue = @(6.0 + (i % 4) * 2.5);
+                    anim.duration = 0.45 + (i % 5) * 0.12;
+                    anim.autoreverses = YES;
+                    anim.repeatCount = HUGE_VALF;
+                    anim.beginTime = CACurrentMediaTime() + (i % 6) * 0.08;
+                    [bar addAnimation:anim forKey:@"ytmProEq"];
+                }
+            }
+        }
+    }
 }
 %end
 
@@ -81,8 +128,20 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
         YTMProApplyButtonIcon(self.nextButton, @"next");
     }
 
+    if ([self respondsToSelector:@selector(playPauseButton)]) {
+        @try {
+            UIButton *ppBtn = [self valueForKey:@"playPauseButton"];
+            if ([ppBtn isKindOfClass:[UIButton class]]) {
+                UIImage *playImg = YTMProPlayerIcon(@"play");
+                UIImage *pauseImg = YTMProPlayerIcon(@"pause");
+                if (playImg) [ppBtn setImage:playImg forState:UIControlStateNormal];
+                if (pauseImg) [ppBtn setImage:pauseImg forState:UIControlStateSelected];
+                ppBtn.imageView.contentMode = UIViewContentModeScaleAspectFit;
+            }
+        } @catch (NSException *ignored) {}
+    }
+
     NSArray *optionalBindings = @[
-        @[@"playPauseButton", @"pause"],
         @[@"shuffleButton", @"shuffle"],
         @[@"repeatButton", @"repeat"]
     ];

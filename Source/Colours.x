@@ -12,7 +12,7 @@ static NSInteger YTMUThemeMode(void) {
 
 static BOOL isOLEDTheme(void) {
     NSInteger mode = YTMUThemeMode();
-    return YTMU(@"YTMUltimateIsEnabled") && (YTMU(@"oledTheme") || mode == 1 || mode == 2);
+    return YTMU(@"YTMUltimateIsEnabled") && (YTMU(@"oledTheme") || mode == 0 || mode == 1 || mode == 2);
 }
 
 %hook UIWindow

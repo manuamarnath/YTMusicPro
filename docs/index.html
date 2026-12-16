@@ -40,7 +40,7 @@
         "name": "YTMusicPro",
         "operatingSystem": "iOS",
         "applicationCategory": "MusicApplication",
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "1.0.1",
         "description": "Ad-free YouTube Music IPA for iPhone with background playback, SponsorBlock, audio downloader, and Dark Crimson / AMOLED themes.",
         "url": "https://manuamarnath.github.io/YTMusicPro/",
         "downloadUrl": "https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa",
@@ -642,17 +642,33 @@
       50% { height: 15px; }
     }
     .synchro-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, #6e0c0c, #ff4444, #6e0c0c);
-      opacity: 0.45;
+      margin-top: 10px;
+      height: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2.5px;
     }
-    .mini-player.playing .synchro-track {
+    .synchro-track span {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #ff5252, #8e0e0e);
+      opacity: 0.4;
+      transition: opacity 0.2s ease, height 0.2s ease;
+    }
+    .mini-player.playing .synchro-track span {
       opacity: 0.95;
-      box-shadow: 0 0 8px rgba(255, 68, 68, 0.7);
+      box-shadow: 0 0 6px rgba(255, 68, 68, 0.55);
+      animation: trackEq 0.85s ease-in-out infinite;
+    }
+    .mini-player.playing .synchro-track span:nth-child(odd) { animation-duration: 0.72s; }
+    .mini-player.playing .synchro-track span:nth-child(3n) { animation-delay: 0.18s; animation-duration: 0.95s; }
+    .mini-player.playing .synchro-track span:nth-child(4n) { animation-delay: 0.34s; animation-duration: 0.65s; }
+    .mini-player.playing .synchro-track span:nth-child(5n) { animation-delay: 0.12s; animation-duration: 1.05s; }
+    @keyframes trackEq {
+      0%, 100% { height: 3px; }
+      50% { height: 13px; }
     }
 
     /* Scroll Reveal */
@@ -701,7 +717,7 @@
 
       <div class="badge">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        v1.0.0 • Dark Crimson iOS Edition
+        v1.0.1 • Dark Crimson iOS Edition
       </div>
 
       <p class="sub">Ad-free YouTube Music for iOS with Background Playback, SponsorBlock, 5-way Theme Mode, and an In-App Update Tracker.</p>
@@ -719,7 +735,11 @@
             <span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
-        <div class="synchro-track" aria-hidden="true"></div>
+        <div class="synchro-track" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
       </div>
 
       <div class="buttons">
@@ -837,6 +857,7 @@
       <div class="controls-strip">
         <img src="./assets/player/shuffle.webp" alt="Shuffle" />
         <img src="./assets/player/prev.webp" alt="Previous" />
+        <img src="./assets/player/play.webp" alt="Play" />
         <img src="./assets/player/pause.webp" alt="Pause" />
         <img src="./assets/player/next.webp" alt="Next" />
         <img src="./assets/player/repeat.webp" alt="Repeat" />
