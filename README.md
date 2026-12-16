@@ -63,5 +63,10 @@ cyan -i ytm.ipa -o YTMusicPro.ipa -uwsf packages/*.deb -n "YTMusicPro" -b com.ma
   <img src="Resources/banner_smoke.jpg" alt="YTMusicPro" width="100%" />
 </p>
 
+## Links
+- **Website:** [manuamarnath.co.in](https://manuamarnath.co.in/)
+- **Instagram:** [@m__a__n_.u](https://www.instagram.com/m__a__n_.u)
+- **X (Twitter):** [@mcrazymanu](https://x.com/mcrazymanu)
+
 ## Credits
 Based on [YTMusicUltimate](https://github.com/dayanch96/YTMusicUltimate) by Ginsu and Dayanch96, licensed under GPL-3.0.

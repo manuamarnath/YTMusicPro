@@ -100,7 +100,7 @@
         case 2:
             return 1;
         case 3:
-            return 1;
+            return 4;
         default:
             return 0;
     }
@@ -182,6 +182,9 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"linkSection"];
 
         NSArray *settingsData = @[
+            @{@"text": @"Website", @"detail": @"manuamarnath.co.in", @"sf": @"globe"},
+            @{@"text": @"Instagram", @"detail": @"@m__a__n_.u", @"sf": @"camera"},
+            @{@"text": @"X (Twitter)", @"detail": @"@mcrazymanu", @"sf": @"at"},
             @{@"text": LOC(@"SOURCE_CODE"), @"detail": LOC(@"SOURCE_CODE_DESC"), @"image": @"github-24@2x"}
         ];
 
@@ -193,8 +196,13 @@
         cell.detailTextLabel.text = settingData[@"detail"];
         cell.detailTextLabel.numberOfLines = 0;
 
-        UIImage *image = [UIImage imageWithContentsOfFile:[NSBundle.ytmu_defaultBundle pathForResource:settingData[@"image"] ofType:@"png" inDirectory:@"icons"]];
-        cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+        if (settingData[@"sf"]) {
+            cell.imageView.image = [UIImage systemImageNamed:settingData[@"sf"]];
+            cell.imageView.tintColor = [UIColor systemRedColor];
+        } else {
+            UIImage *image = [UIImage imageWithContentsOfFile:[NSBundle.ytmu_defaultBundle pathForResource:settingData[@"image"] ofType:@"png" inDirectory:@"icons"]];
+            cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+        }
         cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
 
         return cell;
@@ -257,7 +265,10 @@
     }
 
     if (indexPath.section == 3) {
-        NSArray *urls = @[@"https://github.com/manuamarnath/YTMusicPro"];
+        NSArray *urls = @[@"https://manuamarnath.co.in/",
+                        @"https://www.instagram.com/m__a__n_.u",
+                        @"https://x.com/mcrazymanu",
+                        @"https://github.com/manuamarnath/YTMusicPro"];
 
         if (indexPath.row >= 0 && indexPath.row < urls.count) {
             NSURL *url = [NSURL URLWithString:urls[indexPath.row]];
