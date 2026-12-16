@@ -402,14 +402,49 @@
       cursor: pointer;
     }
 
-    /* Smoke Banner Footer */
+    /* Smoke Banner Footer Card */
     .smoke-footer {
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--border);
       margin-top: 22px;
+      padding: 34px 22px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(10, 5, 5, 0.58) 0%, rgba(8, 4, 4, 0.9) 100%),
+        url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner_smoke.jpg") center/cover no-repeat;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75);
     }
-    .smoke-footer img { display: block; width: 100%; height: auto; }
+    .smoke-footer h3 {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: 20px;
+      color: var(--bone);
+      margin-bottom: 8px;
+      letter-spacing: 0.8px;
+    }
+    .smoke-footer p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 16px;
+    }
+    .smoke-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .smoke-actions .btn {
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-radius: 11px;
+    }
+    .license-note {
+      font-size: 11.5px;
+      color: rgba(242, 235, 227, 0.45);
+    }
     .footer-links {
       display: flex;
       justify-content: center;
@@ -634,9 +669,21 @@
 
     <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_line.png" alt="" />
 
-    <div class="smoke-footer reveal">
-      <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner_smoke.jpg" alt="YTMusicPro" />
-    </div>
+    <section class="smoke-footer reveal">
+      <h3>Built for Uninterrupted Sound</h3>
+      <p>Maintained by <strong>manuamarnath</strong>. Ad-free playback, SponsorBlock, and custom iOS theming — free and open source.</p>
+      <div class="smoke-actions">
+        <a class="btn primary" href="https://github.com/manuamarnath/YTMusicPro/releases" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>All Releases</span>
+        </a>
+        <a class="btn" href="https://github.com/manuamarnath/YTMusicPro" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>Source Code</span>
+        </a>
+      </div>
+      <div class="license-note">Based on YTMusicUltimate by Ginsu &amp; Dayanch96 • Licensed under GPL-3.0</div>
+    </section>
 
     <footer class="footer-links reveal">
       <a href="https://github.com/manuamarnath/YTMusicPro" target="_blank">
