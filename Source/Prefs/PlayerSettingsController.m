@@ -26,19 +26,27 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 4;
+    return 6;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) {
-        return 7;
+        return 16;
     } if (section == 2) {
         return 3;
     } if (section == 3) {
         return 2;
+    } if (section == 4) {
+        return 2;
     } else {
         return 1;
     }
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section == 4) return @"Stream Quality";
+    if (section == 5) return @"Sleep Timer";
+    return nil;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
@@ -68,7 +76,16 @@
             @{@"title": LOC(@"SELECTABLE_LYRICS"), @"desc": LOC(@"SELECTABLE_LYRICS_DESC"), @"key": @"selectableLyrics"},
             @{@"title": LOC(@"VOLBAR"), @"desc": LOC(@"VOLBAR_DESC"), @"key": @"volBar"},
             @{@"title": LOC(@"NO_AUTORADIO"), @"desc": LOC(@"NO_AUTORADIO_DESC"), @"key": @"disableAutoRadio"},
-            @{@"title": LOC(@"SKIP_CONTENT_WARNING"), @"desc": LOC(@"SKIP_CONTENT_WARNING_DESC"), @"key": @"skipWarning"}
+            @{@"title": LOC(@"SKIP_CONTENT_WARNING"), @"desc": LOC(@"SKIP_CONTENT_WARNING_DESC"), @"key": @"skipWarning"},
+            @{@"title": @"Block Telemetry", @"desc": @"Drop background log_event & analytics requests", @"key": @"blockTelemetry"},
+            @{@"title": @"Clean Share Links", @"desc": @"Strip ?si= tracking from shared URLs", @"key": @"cleanShareLinks"},
+            @{@"title": @"Picture-in-Picture (PiP)", @"desc": @"Keep videos in a floating PiP window", @"key": @"enablePiP"},
+            @{@"title": @"Disable Loudness Norm", @"desc": @"Play audio at full dynamic range", @"key": @"disableLoudnessNorm"},
+            @{@"title": @"Persist Shuffle & Repeat", @"desc": @"Remember shuffle/repeat state", @"key": @"persistShuffleRepeat"},
+            @{@"title": @"Auto-Skip Disliked", @"desc": @"Skip disliked tracks automatically", @"key": @"autoSkipDisliked"},
+            @{@"title": @"Return YouTube Dislike", @"desc": @"Show community dislike counts", @"key": @"returnDislikes"},
+            @{@"title": @"Synced Lyrics (LRCLIB)", @"desc": @"Real-time .lrc lyrics with tap-to-seek", @"key": @"syncedLyrics"},
+            @{@"title": @"Embed Download Metadata", @"desc": @"Write artist & title tags into .m4a", @"key": @"embedMetadata"}
         ];
 
         NSDictionary *data = settingsData[indexPath.row];
@@ -196,6 +213,37 @@
         }
     }
 
+    if (indexPath.section == 4) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"qualityCell"];
+        if (indexPath.row == 0) {
+            cell.textLabel.text = @"Video Quality";
+            UISegmentedControl *vq = [[UISegmentedControl alloc] initWithItems:@[@"Auto", @"360p", @"480p", @"720p", @"1080p"]];
+            vq.selectedSegmentIndex = YTMUltimateDict[@"videoQuality"] ? [YTMUltimateDict[@"videoQuality"] integerValue] : 0;
+            [vq addTarget:self action:@selector(videoQualitySelect:) forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = vq;
+        } else {
+            cell.textLabel.text = @"Audio Quality";
+            UISegmentedControl *aq = [[UISegmentedControl alloc] initWithItems:@[@"Auto", @"Low", @"Normal", @"High"]];
+            aq.selectedSegmentIndex = YTMUltimateDict[@"audioQuality"] ? [YTMUltimateDict[@"audioQuality"] integerValue] : 3;
+            [aq addTarget:self action:@selector(audioQualitySelect:) forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = aq;
+        }
+        return cell;
+    }
+
+    if (indexPath.section == 5) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"sleepCell"];
+        cell.textLabel.text = @"Fade-Out Timer";
+        UISegmentedControl *sleepCtrl = [[UISegmentedControl alloc] initWithItems:@[@"Off", @"15m", @"30m", @"45m", @"60m"]];
+        NSInteger savedMins = [[NSUserDefaults standardUserDefaults] integerForKey:@"YTMProSleepTimerMinutes"];
+        NSArray *minsArr = @[@0, @15, @30, @45, @60];
+        NSUInteger idx = [minsArr indexOfObject:@(savedMins)];
+        sleepCtrl.selectedSegmentIndex = (idx == NSNotFound) ? 0 : idx;
+        [sleepCtrl addTarget:self action:@selector(sleepTimerSelect:) forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = sleepCtrl;
+        return cell;
+    }
+
     return cell;
 }
 
@@ -212,6 +260,15 @@
         @{@"key": @"volBar"},
         @{@"key": @"disableAutoRadio"},
         @{@"key": @"skipWarning"},
+        @{@"key": @"blockTelemetry"},
+        @{@"key": @"cleanShareLinks"},
+        @{@"key": @"enablePiP"},
+        @{@"key": @"disableLoudnessNorm"},
+        @{@"key": @"persistShuffleRepeat"},
+        @{@"key": @"autoSkipDisliked"},
+        @{@"key": @"returnDislikes"},
+        @{@"key": @"syncedLyrics"},
+        @{@"key": @"embedMetadata"},
     ];
 
     NSDictionary *data = settingsData[sender.tag];
@@ -260,6 +317,28 @@
 
     [YTMUltimateDict setObject:@(sender.selectedSegmentIndex) forKey:@"seekTime"];
     [defaults setObject:YTMUltimateDict forKey:@"YTMUltimate"];
+}
+
+- (void)videoQualitySelect:(UISegmentedControl *)sender {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSMutableDictionary *YTMUltimateDict = [NSMutableDictionary dictionaryWithDictionary:[defaults dictionaryForKey:@"YTMUltimate"]];
+
+    [YTMUltimateDict setObject:@(sender.selectedSegmentIndex) forKey:@"videoQuality"];
+    [defaults setObject:YTMUltimateDict forKey:@"YTMUltimate"];
+}
+
+- (void)audioQualitySelect:(UISegmentedControl *)sender {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSMutableDictionary *YTMUltimateDict = [NSMutableDictionary dictionaryWithDictionary:[defaults dictionaryForKey:@"YTMUltimate"]];
+
+    [YTMUltimateDict setObject:@(sender.selectedSegmentIndex) forKey:@"audioQuality"];
+    [defaults setObject:YTMUltimateDict forKey:@"YTMUltimate"];
+}
+
+- (void)sleepTimerSelect:(UISegmentedControl *)sender {
+    NSArray *minsArr = @[@0, @15, @30, @45, @60];
+    NSInteger mins = [minsArr[sender.selectedSegmentIndex] integerValue];
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"YTMProSetSleepTimer" object:nil userInfo:@{@"minutes": @(mins)}];
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField {

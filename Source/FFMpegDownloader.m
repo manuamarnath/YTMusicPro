@@ -33,7 +33,18 @@
 
     [MobileFFmpegConfig setLogDelegate:self];
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        int returnCode = [MobileFFmpeg execute:[NSString stringWithFormat:@"-i %@ -c copy %@", audioURL, destinationURL]];
+        NSDictionary *ytmDict = [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"YTMUltimate"];
+        BOOL embedMeta = ytmDict[@"embedMetadata"] ? [ytmDict[@"embedMetadata"] boolValue] : YES;
+        NSString *cmd = nil;
+        if (embedMeta && [self.mediaName containsString:@" - "]) {
+            NSRange sep = [self.mediaName rangeOfString:@" - "];
+            NSString *artist = [[self.mediaName substringToIndex:sep.location] stringByReplacingOccurrencesOfString:@"\"" withString:@"'"];
+            NSString *title = [[self.mediaName substringFromIndex:sep.location + sep.length] stringByReplacingOccurrencesOfString:@"\"" withString:@"'"];
+            cmd = [NSString stringWithFormat:@"-i %@ -c copy -metadata title=\"%@\" -metadata artist=\"%@\" %@", audioURL, title, artist, destinationURL];
+        } else {
+            cmd = [NSString stringWithFormat:@"-i %@ -c copy %@", audioURL, destinationURL];
+        }
+        int returnCode = [MobileFFmpeg execute:cmd];
         dispatch_async(dispatch_get_main_queue(), ^{
             if (returnCode == RETURN_CODE_SUCCESS) {
                 [self.hud hideAnimated:YES];

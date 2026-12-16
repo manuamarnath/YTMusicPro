@@ -84,25 +84,32 @@ static NSString *const kYTMProReleasesPage = @"https://github.com/manuamarnath/Y
         }
     }
 
-    NSString *message = [NSString stringWithFormat:@"A new version (%@) of YTMusicPro is available.\nCurrent version: v%@",
-                         latestTag, [self currentVersion]];
-    if ([notes isKindOfClass:[NSString class]] && notes.length > 0) {
-        NSString *shortNotes = notes.length > 220 ? [[notes substringToIndex:220] stringByAppendingString:@"..."] : notes;
-        message = [message stringByAppendingFormat:@"\n\n%@", shortNotes];
-    }
+    NSString *cleanNotes = ([notes isKindOfClass:[NSString class]] && notes.length > 0)
+        ? (notes.length > 500 ? [[notes substringToIndex:500] stringByAppendingString:@"..."] : notes)
+        : @"Bug fixes and performance improvements.";
 
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Update Available"
+    NSString *message = [NSString stringWithFormat:@"New version: %@ (Current: v%@)\n\nChangelog:\n%@",
+                         latestTag, [self currentVersion], cleanNotes];
+
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"YTMusicPro Update Available"
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
 
-    [alert addAction:[UIAlertAction actionWithTitle:@"Download" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    [alert addAction:[UIAlertAction actionWithTitle:@"Update Now" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         NSURL *target = [NSURL URLWithString:releaseURLString];
         if (target && [[UIApplication sharedApplication] canOpenURL:target]) {
             [[UIApplication sharedApplication] openURL:target options:@{} completionHandler:nil];
         }
     }]];
 
-    [alert addAction:[UIAlertAction actionWithTitle:@"Later" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Remind Me Later" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [[NSUserDefaults standardUserDefaults] setDouble:[[NSDate date] timeIntervalSince1970] forKey:@"YTMProLastUpdateCheck"];
+    }]];
+
+    [alert addAction:[UIAlertAction actionWithTitle:@"Skip This Version" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+        [[NSUserDefaults standardUserDefaults] setObject:latestTag forKey:@"YTMProSkippedVersion"];
+    }]];
+
     [presenter presentViewController:alert animated:YES completion:nil];
 }
 
@@ -119,7 +126,11 @@ static NSString *const kYTMProReleasesPage = @"https://github.com/manuamarnath/Y
 
     [self fetchLatestReleaseWithCompletion:^(NSDictionary *releaseInfo, NSError *error) {
         if (!releaseInfo || error) return;
-        if ([self isVersion:releaseInfo[@"tag_name"] newerThan:[self currentVersion]]) {
+        NSString *tag = releaseInfo[@"tag_name"];
+        NSString *skipped = [defaults stringForKey:@"YTMProSkippedVersion"];
+        if (skipped && [skipped isEqualToString:tag]) return;
+
+        if ([self isVersion:tag newerThan:[self currentVersion]]) {
             UIViewController *top = [self topMostViewController];
             [self presentUpdateAlertForRelease:releaseInfo fromViewController:top];
         }
