@@ -38,10 +38,11 @@
   <img src="Resources/divider_line.png" alt="Divider" width="85%" />
 </p>
 
-## Installation & Auto-Updates
-- **AltStore / SideStore Source (Auto-Updates):** Add this URL in AltStore/SideStore Sources:
+## Easy Installer & Auto-Updates
+- **One-Tap iPhone Installer Page:** [manuamarnath.github.io/YTMusicPro](https://manuamarnath.github.io/YTMusicPro/) *(SideStore, AltStore, TrollStore, and Direct `.ipa`)*
+- **AltStore / SideStore Source (Auto-Updates):**
   `https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json`
-- **Manual Sideload:** Download the latest `YTMusicPro.ipa` from [Releases](https://github.com/manuamarnath/YTMusicPro/releases) and install with **Sideloadly** or **TrollStore**.
+- **Direct IPA Download:** [YTMusicPro.ipa (Latest Release)](https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa)
 
 <p align="center">
   <img src="Resources/banner_smoke.jpg" alt="YTMusicPro" width="100%" />
