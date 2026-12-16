@@ -49,31 +49,17 @@
       padding: 20px 16px 64px;
     }
 
-    /* Hero Banner */
-    .banner-wrap {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(183, 28, 28, 0.18);
-      margin-bottom: 22px;
-      position: relative;
-    }
-    .banner-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    /* Main Hero Card */
+    /* Main Hero Card with Banner Background */
     .hero {
       text-align: center;
-      padding: 32px 22px 28px;
-      background: var(--card);
+      padding: 42px 22px 32px;
+      background:
+        linear-gradient(180deg, rgba(8, 4, 4, 0.42) 0%, rgba(10, 5, 5, 0.86) 62%, rgba(8, 4, 4, 0.96) 100%),
+        url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner.png") center/cover no-repeat;
       border: 1px solid var(--border);
       border-radius: 22px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(183, 28, 28, 0.2);
+      overflow: hidden;
     }
     .app-icon {
       width: 94px;
@@ -469,10 +455,6 @@
   <div class="ambient-overlay"></div>
 
   <main class="container">
-    <div class="banner-wrap reveal">
-      <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner.png" alt="YTMusicPro Banner" />
-    </div>
-
     <section class="hero reveal">
       <img class="app-icon" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" alt="YTMusicPro Icon" />
 
