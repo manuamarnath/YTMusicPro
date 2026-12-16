@@ -28,30 +28,81 @@
 
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
 
-  <!-- Structured Data (JSON-LD) for Google Indexing -->
+  <!-- Structured Data (JSON-LD) for Google Rich Results, AEO & GEO -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "YTMusicPro",
-    "operatingSystem": "iOS",
-    "applicationCategory": "MusicApplication",
-    "softwareVersion": "1.0.0",
-    "description": "Ad-free YouTube Music IPA for iPhone with background playback, SponsorBlock, audio downloader, and Dark Crimson / AMOLED themes.",
-    "url": "https://manuamarnath.github.io/YTMusicPro/",
-    "downloadUrl": "https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa",
-    "image": "https://manuamarnath.github.io/YTMusicPro/assets/app_icon.webp",
-    "author": {
-      "@type": "Person",
-      "name": "Manu Amarnath",
-      "url": "https://manuamarnath.co.in/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "YTMusicPro",
+        "operatingSystem": "iOS",
+        "applicationCategory": "MusicApplication",
+        "softwareVersion": "1.0.0",
+        "description": "Ad-free YouTube Music IPA for iPhone with background playback, SponsorBlock, audio downloader, and Dark Crimson / AMOLED themes.",
+        "url": "https://manuamarnath.github.io/YTMusicPro/",
+        "downloadUrl": "https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa",
+        "image": "https://manuamarnath.github.io/YTMusicPro/assets/app_icon.webp",
+        "author": {
+          "@type": "Person",
+          "name": "Manu Amarnath",
+          "url": "https://manuamarnath.co.in/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I install YTMusicPro YouTube Music IPA on iPhone without jailbreak?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can sideload YTMusicPro.ipa on any stock iPhone using SideStore (with WireGuard for PC-free refreshing), AltStore, Sideloadly, or permanently with TrollStore on supported iOS versions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does YTMusicPro include ad-free and background playback?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Ad-free playback, background playback, SponsorBlock segment skipping, and the Dark Crimson theme are all enabled by default on first launch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I auto-refresh YTMusicPro every 7 days for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use SideStore with WireGuard and create an Apple Shortcuts personal automation that turns WireGuard on and runs SideStore's Refresh All Apps action every few days over Wi-Fi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does YTMusicPro support AMOLED pitch-black mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Under Settings -> Theme Settings, you can switch between Dark Crimson, Custom AMOLED, AMOLED (Pitch Black #000000), Dark, and Light."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Install YTMusicPro IPA on iPhone with SideStore",
+        "step": [
+          { "@type": "HowToStep", "text": "Install WireGuard on iPhone and import SideStore.conf from sidestore.io." },
+          { "@type": "HowToStep", "text": "Sideload SideStore.ipa once from Mac or Windows using AltServer and import your pairing file." },
+          { "@type": "HowToStep", "text": "Connect to Wi-Fi, enable the SideStore WireGuard tunnel, and tap Install with SideStore." }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -819,6 +870,27 @@
         <div class="feat-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           <div><strong>5-Way Theme Mode</strong>Dark Crimson, Custom AMOLED, AMOLED, Dark, Light.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Frequently Asked Questions
+      </div>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div><strong>Does this require a jailbreak?</strong>No. YTMusicPro is packaged as a sideloadable iOS IPA for stock iPhones via SideStore, AltStore, Sideloadly, or TrollStore.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>Are YouTube Premium features enabled?</strong>Ad-free playback, background playback, SponsorBlock, and local audio/cover downloads are all active by default.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>How do 7-day refreshes work for free?</strong>Pair SideStore + WireGuard once, then use an Apple Shortcuts automation to refresh automatically over Wi-Fi.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>Can I switch to Pitch Black AMOLED?</strong>Yes. Choose Dark Crimson, Custom AMOLED, AMOLED (Pitch Black), Dark, or Light in Theme Settings.</div>
         </div>
       </div>
     </section>
