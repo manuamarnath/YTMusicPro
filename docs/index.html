@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>YTMusicPro — Dark Crimson iOS Client</title>
   <meta name="theme-color" content="#070404" />
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" />
+  <link rel="icon" type="image/webp" href="./assets/app_icon.webp" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
       min-height: 100vh;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       color: var(--bone);
-      background: var(--bg) url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/bg_texture.jpg") center/cover fixed no-repeat;
+      background: var(--bg) url("./assets/bg_texture.webp") center/cover fixed no-repeat;
       overflow-x: hidden;
     }
     .ambient-overlay {
@@ -56,7 +56,7 @@
       padding: 42px 22px 32px;
       background:
         linear-gradient(180deg, rgba(8, 4, 4, 0.42) 0%, rgba(10, 5, 5, 0.86) 62%, rgba(8, 4, 4, 0.96) 100%),
-        url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner.png") center/cover no-repeat;
+        url("./assets/banner.webp") center/cover no-repeat;
       border: 1px solid var(--border);
       border-radius: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(183, 28, 28, 0.2);
@@ -413,7 +413,7 @@
       text-align: center;
       background:
         linear-gradient(180deg, rgba(10, 5, 5, 0.58) 0%, rgba(8, 4, 4, 0.9) 100%),
-        url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner_smoke.jpg") center/cover no-repeat;
+        url("./assets/banner_smoke.webp") center/cover no-repeat;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75);
     }
     .smoke-footer h3 {
@@ -464,6 +464,33 @@
     }
     .footer-links a:hover { color: var(--crimson-bright); }
 
+    /* Floating Audio Mute Button */
+    .audio-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(16, 10, 11, 0.9);
+      border: 1px solid var(--border);
+      color: var(--bone);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(183, 28, 28, 0.25);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .audio-fab:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson-bright);
+    }
+    .audio-fab svg { color: var(--crimson-bright); flex-shrink: 0; }
+
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
@@ -489,10 +516,15 @@
 </head>
 <body>
   <div class="ambient-overlay"></div>
+  <audio id="bg-music" src="./assets/enigma-sadness.mp3" loop preload="auto"></audio>
+  <button id="audio-toggle" class="audio-fab" type="button" onclick="toggleAudio()" aria-label="Toggle sound">
+    <svg id="audio-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    <span id="audio-label">Play Audio</span>
+  </button>
 
   <main class="container">
     <section class="hero reveal">
-      <img class="app-icon" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" alt="YTMusicPro Icon" />
+      <img class="app-icon" src="./assets/app_icon.webp" alt="YTMusicPro Icon" />
 
       <div>
         <div class="blood-title-wrap">
@@ -617,7 +649,7 @@
     </section>
     </div>
 
-    <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_pentagram.png" alt="" />
+    <img class="divider reveal" src="./assets/divider_pentagram.webp" alt="" />
 
     <section class="card reveal">
       <div class="card-hdr">
@@ -625,19 +657,19 @@
         Theme &amp; Screenshots
       </div>
       <div class="controls-strip">
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/shuffle.png" alt="Shuffle" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/prev.png" alt="Previous" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/pause.png" alt="Pause" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/next.png" alt="Next" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/repeat.png" alt="Repeat" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/like.png" alt="Like" />
+        <img src="./assets/player/shuffle.webp" alt="Shuffle" />
+        <img src="./assets/player/prev.webp" alt="Previous" />
+        <img src="./assets/player/pause.webp" alt="Pause" />
+        <img src="./assets/player/next.webp" alt="Next" />
+        <img src="./assets/player/repeat.webp" alt="Repeat" />
+        <img src="./assets/player/like.webp" alt="Like" />
       </div>
       <div class="screens-grid">
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn1.png" alt="Account" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn2.png" alt="Settings" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn3.png" alt="Theme Modes" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn4.png" alt="Dark Crimson" />
-        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn5.png" alt="Custom AMOLED" />
+        <img src="./assets/scrn1.webp" alt="Account" />
+        <img src="./assets/scrn2.webp" alt="Settings" />
+        <img src="./assets/scrn3.webp" alt="Theme Modes" />
+        <img src="./assets/scrn4.webp" alt="Dark Crimson" />
+        <img src="./assets/scrn5.webp" alt="Custom AMOLED" />
       </div>
     </section>
 
@@ -666,7 +698,7 @@
       </div>
     </section>
 
-    <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_line.png" alt="" />
+    <img class="divider reveal" src="./assets/divider_line.webp" alt="" />
 
     <section class="smoke-footer reveal">
       <h3>Built for Uninterrupted Sound</h3>
@@ -706,6 +738,105 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
+    let audioCtx = null;
+    let isMuted = false;
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.45;
+
+    function updateAudioUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (isMuted) {
+        label.textContent = 'Muted';
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+      } else if (bgMusic.paused) {
+        label.textContent = 'Play Audio';
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>';
+      } else {
+        label.textContent = 'Mute';
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+      }
+    }
+
+    function toggleAudio() {
+      if (bgMusic.paused && !isMuted) {
+        bgMusic.play().then(updateAudioUI).catch(() => {});
+        return;
+      }
+      isMuted = !isMuted;
+      bgMusic.muted = isMuted;
+      if (!isMuted && bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+      }
+      updateAudioUI();
+    }
+
+    function startBgMusicOnce() {
+      if (!isMuted && bgMusic.paused) {
+        bgMusic.play().then(updateAudioUI).catch(() => {});
+      }
+    }
+    window.addEventListener('pointerdown', startBgMusicOnce, { once: true });
+
+    function playBloodSpill() {
+      if (isMuted) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        // Wet splatter burst (bandpass-filtered noise)
+        const bufSize = Math.floor(audioCtx.sampleRate * 0.22);
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.055));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 0.2);
+        filter.Q.value = 1.6;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.38, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+
+        // Staggered liquid drip drops
+        [0.05, 0.13, 0.23].forEach((delay, idx) => {
+          const osc = audioCtx.createOscillator();
+          const dg = audioCtx.createGain();
+          const t = now + delay;
+          osc.type = 'sine';
+          const startFreq = 420 + idx * 130;
+          osc.frequency.setValueAtTime(startFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(startFreq * 1.9, t + 0.055);
+          dg.gain.setValueAtTime(0.14, t);
+          dg.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+          osc.connect(dg);
+          dg.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.07);
+        });
+      } catch (_) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.btn, .tab-btn, .copy-btn')) {
+        playBloodSpill();
+      }
+    });
+
     let lenis = null;
     if (window.Lenis) {
       lenis = new Lenis({ duration: 1.15, smoothWheel: true });
