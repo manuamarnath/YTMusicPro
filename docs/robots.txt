@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manuamarnath.github.io/YTMusicPro/sitemap.xml
