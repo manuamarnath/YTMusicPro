@@ -95,10 +95,10 @@
       },
       {
         "@type": "HowTo",
-        "name": "How to Install YTMusicPro IPA on iPhone with SideStore",
+        "name": "How to Install YTMusicPro IPA on iPhone with Sideloadly & SideStore",
         "step": [
           { "@type": "HowToStep", "text": "Install WireGuard on iPhone and import SideStore.conf from sidestore.io." },
-          { "@type": "HowToStep", "text": "Sideload SideStore.ipa once from Mac or Windows using AltServer and import your pairing file." },
+          { "@type": "HowToStep", "text": "Sideload SideStore.ipa once from Mac or Windows using Sideloadly (or AltServer), trust your Apple ID in Settings, and import your pairing file." },
           { "@type": "HowToStep", "text": "Connect to Wi-Fi, enable the SideStore WireGuard tunnel, and tap Install with SideStore." }
         ]
       }
@@ -777,20 +777,22 @@
       <div id="tab-mac" class="tab-panel active">
         <ol class="steps">
           <li>Install <a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" rel="noopener">WireGuard</a> on your iPhone from the App Store and import <strong>SideStore.conf</strong> from <a href="https://sidestore.io/" target="_blank" rel="noopener">sidestore.io</a>.</li>
-          <li>On your Mac, download <a href="https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa" target="_blank" rel="noopener">SideStore.ipa</a> and <a href="https://cdn.altstore.io/file/altstore/altserver.zip" target="_blank" rel="noopener">AltServer for Mac (.zip)</a> (or <a href="https://sideloadly.io/SideloadlySetup.dmg" target="_blank" rel="noopener">Sideloadly (.dmg)</a>) and connect your iPhone via USB.</li>
-          <li>Hold <strong>Option</strong> and click AltServer → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong> using your free Apple ID.</li>
-          <li>Generate your pairing file on Mac using SideStore's pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
+          <li>On your Mac, download <a href="https://sideloadly.io/SideloadlySetup.dmg" target="_blank" rel="noopener">Sideloadly (.dmg)</a> <em>(Recommended)</em> and <a href="https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa" target="_blank" rel="noopener">SideStore.ipa</a>, then connect your iPhone via USB and tap <strong>Trust</strong>. <em>(Alt: <a href="https://cdn.altstore.io/file/altstore/altserver.zip" target="_blank" rel="noopener">AltServer .zip</a>)</em></li>
+          <li>Open <strong>Sideloadly</strong>, drag-and-drop <strong>SideStore.ipa</strong>, enter your Apple ID (a secondary ID works), and click <strong>Start</strong>.</li>
+          <li>On your iPhone, go to <strong>Settings → General → VPN &amp; Device Management</strong> and <strong>Trust</strong> your Apple ID (also turn on <strong>Developer Mode</strong> under <em>Privacy &amp; Security</em> if prompted).</li>
+          <li>Generate your pairing file on Mac using SideStore's pairing tool and import it into <strong>SideStore</strong> on your iPhone.</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with the same Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
         </ol>
       </div>
 
       <div id="tab-win" class="tab-panel">
         <ol class="steps">
           <li>Install <a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" rel="noopener">WireGuard</a> on your iPhone from the App Store and import <strong>SideStore.conf</strong> from <a href="https://sidestore.io/" target="_blank" rel="noopener">sidestore.io</a>.</li>
-          <li>On Windows, install <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener">iTunes</a> and <a href="https://support.apple.com/en-us/103232" target="_blank" rel="noopener">iCloud</a> (from Apple's site, not Microsoft Store), plus <a href="https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa" target="_blank" rel="noopener">SideStore.ipa</a> and <a href="https://cdn.altstore.io/file/altstore/altinstaller.zip" target="_blank" rel="noopener">AltServer for Windows (.zip)</a> (or <a href="https://sideloadly.io/SideloadlySetup64.exe" target="_blank" rel="noopener">Sideloadly (.exe)</a>).</li>
-          <li>Connect your iPhone via USB, hold <strong>Shift</strong>, click AltServer in the system tray → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong>.</li>
-          <li>Generate your pairing file with SideStore's Windows pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
+          <li>On Windows, install <a href="https://www.apple.com/itunes/" target="_blank" rel="noopener">iTunes</a> and <a href="https://support.apple.com/en-us/103232" target="_blank" rel="noopener">iCloud</a> (from Apple's site, not Microsoft Store), plus <a href="https://sideloadly.io/SideloadlySetup64.exe" target="_blank" rel="noopener">Sideloadly (.exe)</a> <em>(Recommended)</em> and <a href="https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa" target="_blank" rel="noopener">SideStore.ipa</a>. <em>(Alt: <a href="https://cdn.altstore.io/file/altstore/altinstaller.zip" target="_blank" rel="noopener">AltServer .zip</a>)</em></li>
+          <li>Connect your iPhone via USB, open <strong>Sideloadly</strong>, drag-and-drop <strong>SideStore.ipa</strong>, enter your Apple ID (a secondary ID works), and click <strong>Start</strong>.</li>
+          <li>On your iPhone, go to <strong>Settings → General → VPN &amp; Device Management</strong> and <strong>Trust</strong> your Apple ID (also turn on <strong>Developer Mode</strong> under <em>Privacy &amp; Security</em> if prompted).</li>
+          <li>Generate your pairing file with SideStore's Windows pairing tool and import it into <strong>SideStore</strong> on your iPhone.</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with the same Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
         </ol>
       </div>
     </section>
