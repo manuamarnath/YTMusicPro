@@ -1,10 +1,12 @@
 # YTMusicPro
 
-> Ad-free YouTube Music IPA for iPhone & iOS with Background Playback, SponsorBlock, 5-way Theme Mode (Dark Crimson, Custom AMOLED, AMOLED Pitch Black, Dark, Light), Audio/Cover Downloader, and In-App Update Tracker.
+> Ad-free YouTube Music for iPhone (.ipa) & Android (.apk) with Background Playback, SponsorBlock, Return YouTube Dislike, 5-Band EQ, Synced Lyrics, and Dark Crimson / AMOLED Themes.
 
 - Website & Installer: https://manuamarnath.github.io/YTMusicPro/
-- GitHub Repository: https://github.com/manuamarnath/YTMusicPro
-- Latest Release IPA: https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa
+- iOS GitHub Repository: https://github.com/manuamarnath/YTMusicPro
+- iOS Latest Release IPA: https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa
+- Android GitHub Repository: https://github.com/manuamarnath/YTMusicPro-Android
+- Android Latest Release APK: https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk
 - AltStore / SideStore Source Feed: https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json
 - Author: Manu Amarnath (https://manuamarnath.co.in/)
 - License: GPL-3.0 (based on YTMusicUltimate by Ginsu & Dayanch96)
@@ -30,6 +32,10 @@
 2. **AltStore**: Add `https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json` to Sources.
 3. **TrollStore** (iOS 14.0–16.6.1 / 17.0): Install permanently with no 7-day expiration.
 4. **Direct IPA**: Download `YTMusicPro.ipa` from Releases and sideload via Sideloadly.
+
+## How to Install on Android (No Root Required)
+1. Install **ReVanced GmsCore** (`https://github.com/ReVanced/GmsCore/releases/latest`) for Google sign-in.
+2. Download and install `YTMusicPro.apk` from `https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk`.
 
 ## Frequently Asked Questions
 - **Is YTMusicPro free?** Yes, it is free and open-source under GPL-3.0.
