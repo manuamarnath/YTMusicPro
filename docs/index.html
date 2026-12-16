@@ -773,10 +773,20 @@
 
     function startBgMusicOnce() {
       if (!isMuted && bgMusic.paused) {
-        bgMusic.play().then(updateAudioUI).catch(() => {});
+        bgMusic.play().then(() => {
+          updateAudioUI();
+          ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev =>
+            window.removeEventListener(ev, startBgMusicOnce)
+          );
+        }).catch(() => {});
       }
     }
-    window.addEventListener('pointerdown', startBgMusicOnce, { once: true });
+
+    // Try immediate autoplay on load; if browser blocks it, start on first user gesture
+    window.addEventListener('DOMContentLoaded', startBgMusicOnce);
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev =>
+      window.addEventListener(ev, startBgMusicOnce, { passive: true })
+    );
 
     function playBloodSpill() {
       if (isMuted) return;
