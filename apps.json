@@ -20,6 +20,13 @@
       ],
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-16",
+          "localizedDescription": "v1.0.6: Custom Dark Crimson vector app icon, unclipped header logos, custom animated splash screen, and native Lottie player control buttons (Play/Pause, Prev/Next, Shuffle, Repeat).",
+          "downloadURL": "https://github.com/manuamarnath/YTMusicPro/releases/download/v1.0.6/YTMusicPro.ipa",
+          "size": 109707030
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-16",
           "localizedDescription": "v1.0.5: Removed white ring behind Play/Pause button, fixed custom Repeat icon, and repositioned LRC & equalizer bar cleanly.",

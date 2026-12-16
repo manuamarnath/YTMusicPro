@@ -19,26 +19,9 @@ static BOOL isCustomPlayerThemeEnabled(void) {
     return YTMUTheme(@"YTMUltimateIsEnabled") && (YTMUTheme(@"customPlayerTheme") || mode == 0 || mode == 1);
 }
 
-static UIImage *YTMProPlayerIcon(NSString *name) {
-    NSString *path = [NSBundle.ytmu_defaultBundle pathForResource:name ofType:@"png" inDirectory:@"icons/player"];
-    if (!path) return nil;
-    UIImage *img = [UIImage imageWithContentsOfFile:path];
-    return [img imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
-}
-
 static UIImage *YTMProBackgroundTexture(void) {
     NSString *path = [NSBundle.ytmu_defaultBundle pathForResource:@"bg_texture" ofType:@"jpg"];
     return path ? [UIImage imageWithContentsOfFile:path] : nil;
-}
-
-static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
-    if (!button || ![button isKindOfClass:[UIButton class]]) return;
-    UIImage *icon = YTMProPlayerIcon(iconName);
-    if (!icon) return;
-    [button setImage:icon forState:UIControlStateNormal];
-    [button setImage:icon forState:UIControlStateSelected];
-    [button setImage:icon forState:UIControlStateHighlighted];
-    button.imageView.contentMode = UIViewContentModeScaleAspectFit;
 }
 
 %hook YTMNowPlayingView
@@ -119,93 +102,6 @@ static void YTMProApplyButtonIcon(UIButton *button, NSString *iconName) {
                     }
                 }
             }
-        }
-    }
-}
-%end
-
-%hook YTMPlayerControlsView
-- (void)layoutSubviews {
-    %orig;
-    if (!isCustomPlayerThemeEnabled()) return;
-
-    if (!YTMUTheme(@"seekButtons")) {
-        YTMProApplyButtonIcon(self.prevButton, @"prev");
-        YTMProApplyButtonIcon(self.nextButton, @"next");
-    }
-
-    UIButton *ppBtn = nil;
-    for (NSString *key in @[@"playPauseButton", @"_playPauseButton", @"playButton", @"_playButton"]) {
-        @try {
-            id candidate = [self valueForKey:key];
-            if ([candidate isKindOfClass:[UIButton class]]) {
-                ppBtn = (UIButton *)candidate;
-                break;
-            }
-        } @catch (NSException *ignored) {}
-    }
-
-    // Fallback: locate the center UIButton between prevButton and nextButton
-    if (!ppBtn && self.prevButton && self.nextButton) {
-        CGFloat minX = MIN(self.prevButton.center.x, self.nextButton.center.x);
-        CGFloat maxX = MAX(self.prevButton.center.x, self.nextButton.center.x);
-        for (UIView *sub in self.subviews) {
-            if ([sub isKindOfClass:[UIButton class]] && sub != self.prevButton && sub != self.nextButton) {
-                if (sub.center.x > minX && sub.center.x < maxX) {
-                    ppBtn = (UIButton *)sub;
-                    break;
-                }
-            }
-        }
-    }
-
-    if (ppBtn) {
-        ppBtn.backgroundColor = [UIColor clearColor];
-        ppBtn.layer.backgroundColor = [UIColor clearColor].CGColor;
-        NSString *a11y = ppBtn.accessibilityLabel.lowercaseString ?: @"";
-        BOOL isPlayingState = [a11y containsString:@"pause"] || ppBtn.isSelected;
-        UIImage *targetImg = YTMProPlayerIcon(isPlayingState ? @"pause" : @"play");
-        if (targetImg) {
-            for (UIView *sub in ppBtn.subviews) {
-                if (sub.tag != 9095) sub.alpha = 0.0;
-            }
-            UIImageView *overlay = [ppBtn viewWithTag:9095];
-            if (!overlay) {
-                overlay = [[UIImageView alloc] initWithFrame:CGRectInset(ppBtn.bounds, 1, 1)];
-                overlay.tag = 9095;
-                overlay.contentMode = UIViewContentModeScaleAspectFit;
-                overlay.userInteractionEnabled = NO;
-                overlay.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-                [ppBtn addSubview:overlay];
-            }
-            overlay.frame = CGRectInset(ppBtn.bounds, 1, 1);
-            overlay.image = targetImg;
-            [ppBtn bringSubviewToFront:overlay];
-        }
-    }
-
-    // Locate rightmost Repeat button if KVC key differs
-    if (self.nextButton) {
-        for (UIView *sub in self.subviews) {
-            if ([sub isKindOfClass:[UIButton class]] && sub != self.nextButton && sub.center.x > self.nextButton.center.x + 10.0) {
-                YTMProApplyButtonIcon((UIButton *)sub, @"repeat");
-                break;
-            }
-        }
-    }
-
-    NSArray *optionalBindings = @[
-        @[@"shuffleButton", @"shuffle"],
-        @[@"repeatButton", @"repeat"]
-    ];
-
-    for (NSArray *pair in optionalBindings) {
-        SEL sel = NSSelectorFromString(pair[0]);
-        if ([self respondsToSelector:sel]) {
-            @try {
-                id btn = [self valueForKey:pair[0]];
-                YTMProApplyButtonIcon(btn, pair[1]);
-            } @catch (NSException *ignored) {}
         }
     }
 }

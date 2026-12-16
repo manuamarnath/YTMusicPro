@@ -5,3 +5,6 @@
 packages/
 decrypted-ipa/
 *.ipa
+Resources/raw-assets/original-ytmusic-play-pause/
+Resources/raw-assets/original-ytmusic-player-icons/
+Resources/raw-assets/generated-button-refs/

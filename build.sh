@@ -47,6 +47,23 @@ if [[ -n "$APP_DIR" ]]; then
   find "$APP_DIR" -name "ytm-logo-white-ringo3@2x.png" -exec sips -z 52 52 Resources/app_icon.png --out {} \; >/dev/null
   find "$APP_DIR" -name "ytm-logo-white-ringo3@3x.png" -exec sips -z 78 78 Resources/app_icon.png --out {} \; >/dev/null
 
+  echo "==> Replacing player control Lottie animations..."
+  for json_file in \
+    Resources/raw-assets/original-ytmusic-play-pause/player_pause_to_play_icon.json \
+    Resources/raw-assets/original-ytmusic-play-pause/player_play_to_pause_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_advance_back_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_advance_forward_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_shuffle_activate_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_shuffle_deactivate_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_repeat_off_to_all_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_repeat_all_to_one_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/player_repeat_one_to_off_icon.json \
+    Resources/raw-assets/original-ytmusic-player-icons/app_launch.json; do
+    if [[ -f "$json_file" ]]; then
+      cp "$json_file" "$APP_DIR/$(basename "$json_file")"
+    fi
+  done
+
   (cd "$TMP_DIR" && zip -qr "$OLDPWD/YTMusicPro.ipa" Payload)
 fi
 rm -rf "$TMP_DIR"
