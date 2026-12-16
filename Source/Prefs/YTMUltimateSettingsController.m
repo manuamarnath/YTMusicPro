@@ -22,6 +22,17 @@
     self.tableView.translatesAutoresizingMaskIntoConstraints = NO;
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
+
+    NSString *bgPath = [NSBundle.ytmu_defaultBundle pathForResource:@"bg_texture" ofType:@"jpg"];
+    if (bgPath) {
+        UIImageView *bgView = [[UIImageView alloc] initWithImage:[UIImage imageWithContentsOfFile:bgPath]];
+        bgView.contentMode = UIViewContentModeScaleAspectFill;
+        bgView.clipsToBounds = YES;
+        bgView.alpha = 0.45;
+        self.tableView.backgroundColor = [UIColor blackColor];
+        self.tableView.backgroundView = bgView;
+    }
+
     [self.view addSubview:self.tableView];
 
     [NSLayoutConstraint activateConstraints:@[
