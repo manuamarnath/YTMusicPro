@@ -1,0 +1,32 @@
+{
+  "name": "YTMusicPro",
+  "identifier": "com.manuamarnath.ytmusicpro.source",
+  "sourceURL": "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json",
+  "apps": [
+    {
+      "name": "YTMusicPro",
+      "bundleIdentifier": "com.manuamarnath.ytmusicpro",
+      "developerName": "manuamarnath",
+      "subtitle": "Ad-free YouTube Music with Dark Crimson Theme & SponsorBlock",
+      "localizedDescription": "Ad-free YouTube Music for iOS with Background Playback, SponsorBlock, Audio/Cover Downloader, and a 5-way Theme Mode (Dark Crimson, Custom AMOLED, AMOLED, Dark, Light).",
+      "iconURL": "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png",
+      "tintColor": "#C62828",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn1.png",
+        "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn2.png",
+        "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn3.png",
+        "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn4.png",
+        "https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn5.png"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-16",
+          "localizedDescription": "Initial YTMusicPro release with Dark Crimson & Custom AMOLED themes, SponsorBlock, Background Playback, and Ad-Free support.",
+          "downloadURL": "https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa",
+          "size": 110100480
+        }
+      ]
+    }
+  ]
+}

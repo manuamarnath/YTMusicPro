@@ -1,4 +1,5 @@
 #import "YTMUltimateSettingsController.h"
+#import "../UpdateChecker.h"
 
 @implementation YTMUltimateSettingsController
 
@@ -98,7 +99,7 @@
         case 1:
             return 5;
         case 2:
-            return 1;
+            return 2;
         case 3:
             return 4;
         default:
@@ -162,18 +163,27 @@
     if (indexPath.section == 2) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cacheSection"];
 
-        cell.textLabel.text = LOC(@"CLEAR_CACHE");
+        if (indexPath.row == 0) {
+            cell.textLabel.text = LOC(@"CLEAR_CACHE");
 
-        UILabel *cache = [[UILabel alloc] init];
-        cache.text = [self getCacheSize];
-        cache.textColor = [UIColor secondaryLabelColor];
-        cache.font = [UIFont systemFontOfSize:16];
-        cache.textAlignment = NSTextAlignmentRight;
-        [cache sizeToFit];
+            UILabel *cache = [[UILabel alloc] init];
+            cache.text = [self getCacheSize];
+            cache.textColor = [UIColor secondaryLabelColor];
+            cache.font = [UIFont systemFontOfSize:16];
+            cache.textAlignment = NSTextAlignmentRight;
+            [cache sizeToFit];
 
-        cell.accessoryView = cache;
-        cell.imageView.image = [UIImage systemImageNamed:@"trash"];
-        cell.imageView.tintColor = [UIColor redColor];
+            cell.accessoryView = cache;
+            cell.imageView.image = [UIImage systemImageNamed:@"trash"];
+            cell.imageView.tintColor = [UIColor redColor];
+        } else {
+            cell.textLabel.text = @"Check for Updates";
+            cell.detailTextLabel.text = [NSString stringWithFormat:@"Current: v%@", @(OS_STRINGIFY(TWEAK_VERSION))];
+            cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            cell.imageView.image = [UIImage systemImageNamed:@"arrow.triangle.2.circlepath"];
+            cell.imageView.tintColor = [UIColor systemRedColor];
+        }
 
         return cell;
     }
@@ -262,6 +272,10 @@
                 [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:0 inSection:2]] withRowAnimation:UITableViewRowAnimationNone];
             });
         });
+    }
+
+    if (indexPath.section == 2 && indexPath.row == 1) {
+        [YTMProUpdateChecker checkForUpdatesManuallyFromViewController:self];
     }
 
     if (indexPath.section == 3) {

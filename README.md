@@ -38,9 +38,10 @@
   <img src="Resources/divider_line.png" alt="Divider" width="85%" />
 </p>
 
-## Installation
-1. Download the latest `YTMusicPro.ipa` from [Releases](https://github.com/manuamarnath/YTMusicPro/releases).
-2. Sideload onto your iPhone using **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore**.
+## Installation & Auto-Updates
+- **AltStore / SideStore Source (Auto-Updates):** Add this URL in AltStore/SideStore Sources:
+  `https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json`
+- **Manual Sideload:** Download the latest `YTMusicPro.ipa` from [Releases](https://github.com/manuamarnath/YTMusicPro/releases) and install with **Sideloadly** or **TrollStore**.
 
 <p align="center">
   <img src="Resources/banner_smoke.jpg" alt="YTMusicPro" width="100%" />
