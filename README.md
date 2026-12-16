@@ -38,26 +38,9 @@
   <img src="Resources/divider_line.png" alt="Divider" width="85%" />
 </p>
 
-## Building via GitHub Actions
-1. Go to **Settings → Actions → General** and enable **Read and write permissions**.
-2. Open the **Actions** tab, select **Build and Release YTMusicPro**, and click **Run workflow**.
-3. Provide a direct download URL to a decrypted YouTube Music `.ipa` file (and optionally `display_name`, `bundle_id`, or `icon_url`).
-4. Download `YTMusicPro.ipa` from the **Releases** page once the workflow finishes.
-
-## Building Locally (macOS + Theos)
-```bash
-# Build sideloading .deb
-make clean package DEBUG=0 FINALPACKAGE=1 SIDELOADING=1
-
-# Build jailbreak .deb (rootful / rootless)
-make clean package
-make clean package ROOTLESS=1
-```
-
-To inject the `.deb` and custom icon into a local decrypted `.ipa` with `cyan`:
-```bash
-cyan -i ytm.ipa -o YTMusicPro.ipa -uwsf packages/*.deb -n "YTMusicPro" -b com.manuamarnath.ytmusicpro -k Resources/app_icon.png
-```
+## Installation
+1. Download the latest `YTMusicPro.ipa` from [Releases](https://github.com/manuamarnath/YTMusicPro/releases).
+2. Sideload onto your iPhone using **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore**.
 
 <p align="center">
   <img src="Resources/banner_smoke.jpg" alt="YTMusicPro" width="100%" />
