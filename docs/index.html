@@ -3,82 +3,191 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>YTMusicPro — Easy Installer</title>
-  <meta name="theme-color" content="#0a0404" />
+  <title>YTMusicPro — Dark Crimson iOS Client</title>
+  <meta name="theme-color" content="#070404" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070404;
-      --card: rgba(20, 14, 15, 0.88);
-      --border: rgba(198, 40, 40, 0.35);
-      --crimson: #c62828;
-      --crimson-bright: #ff5252;
-      --text: #f5f2f0;
-      --muted: rgba(245, 242, 240, 0.65);
+      --bg: #050303;
+      --card: rgba(16, 10, 11, 0.84);
+      --border: rgba(198, 40, 40, 0.3);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --crimson: #b71c1c;
+      --crimson-bright: #ff4444;
+      --bone: #f2ebe3;
+      --muted: rgba(242, 235, 227, 0.62);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
     body {
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      color: var(--bone);
       background: var(--bg) url("https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/bg_texture.jpg") center/cover fixed no-repeat;
-      display: flex;
-      justify-content: center;
-      padding: 28px 16px 48px;
+      overflow-x: hidden;
     }
-    .overlay {
+    .ambient-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, rgba(198, 40, 40, 0.16), rgba(5, 3, 3, 0.86) 65%);
+      background:
+        radial-gradient(ellipse at top center, rgba(183, 28, 28, 0.2), rgba(5, 3, 3, 0.9) 62%),
+        linear-gradient(180deg, rgba(5, 3, 3, 0.3) 0%, rgba(5, 3, 3, 0.95) 100%);
       pointer-events: none;
       z-index: 0;
     }
-    .wrap {
+    .container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
     }
+
+    /* Hero Banner */
+    .banner-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(183, 28, 28, 0.18);
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Main Hero Card */
     .hero {
       text-align: center;
-      padding: 24px 20px;
+      padding: 32px 22px 28px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78);
     }
-    .icon {
-      width: 96px;
-      height: 96px;
+    .app-icon {
+      width: 94px;
+      height: 94px;
       border-radius: 22px;
-      border: 1.5px solid rgba(255, 82, 82, 0.45);
-      box-shadow: 0 10px 30px rgba(198, 40, 40, 0.4);
-      margin-bottom: 14px;
+      border: 1.5px solid rgba(255, 68, 68, 0.45);
+      box-shadow: 0 12px 32px rgba(183, 28, 28, 0.45);
+      animation: floatIcon 5s ease-in-out infinite;
+      margin-bottom: 16px;
     }
-    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.3px; }
-    .badge {
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Blood-Spilled Heading */
+    .blood-title-wrap {
+      position: relative;
       display: inline-block;
+      margin-bottom: 6px;
+    }
+    .blood-title {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      font-size: clamp(32px, 7vw, 48px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #f7efe6 0%, #e4d3c5 48%, #b71c1c 74%, #6a0707 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(183, 28, 28, 0.55));
+    }
+    .blood-drips {
+      display: block;
+      width: 240px;
+      max-width: 80%;
+      height: 24px;
+      margin: -4px auto 0;
+      overflow: visible;
+    }
+    .drip-anim {
+      animation: dripPulse 3.8s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    .drip-anim-2 {
+      animation: dripPulse 4.6s ease-in-out 0.9s infinite;
+      transform-origin: top center;
+    }
+    @keyframes dripPulse {
+      0%, 100% { transform: scaleY(0.92); opacity: 0.9; }
+      50% { transform: scaleY(1.12); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       margin-top: 8px;
-      padding: 4px 12px;
+      padding: 5px 13px;
       font-size: 12px;
       font-weight: 600;
       color: var(--crimson-bright);
-      background: rgba(198, 40, 40, 0.18);
-      border: 1px solid rgba(255, 82, 82, 0.35);
+      background: rgba(183, 28, 28, 0.16);
+      border: 1px solid rgba(255, 68, 68, 0.35);
       border-radius: 999px;
     }
     .sub {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.5;
+      margin: 14px auto 0;
+      max-width: 520px;
+      font-size: 14.5px;
+      line-height: 1.6;
       color: var(--muted);
     }
-    .buttons {
-      margin-top: 20px;
+
+    /* Platform Banner & Tips */
+    .status-pill {
+      margin: 16px auto 0;
+      max-width: 540px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--bone);
       display: flex;
-      flex-direction: column;
-      gap: 11px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-align: left;
+    }
+    .status-pill svg { flex-shrink: 0; color: var(--crimson-bright); }
+
+    .click-tip {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 540px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: rgba(183, 28, 28, 0.22);
+      border: 1px solid rgba(255, 68, 68, 0.45);
+      color: #fff;
+      text-align: left;
+    }
+
+    /* Action Buttons */
+    .buttons {
+      margin: 22px auto 0;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
     .btn {
       display: flex;
@@ -87,45 +196,196 @@
       gap: 10px;
       padding: 14px 18px;
       border-radius: 14px;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       text-decoration: none;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.07);
+      color: var(--bone);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 68, 68, 0.4);
     }
     .btn:active { transform: scale(0.98); }
     .btn.primary {
-      background: linear-gradient(135deg, #c62828, #7f1010);
-      border-color: rgba(255, 82, 82, 0.5);
-      box-shadow: 0 8px 24px rgba(198, 40, 40, 0.38);
+      background: linear-gradient(135deg, #c62828, #6e0c0c);
+      border-color: rgba(255, 68, 68, 0.55);
+      box-shadow: 0 10px 28px rgba(183, 28, 28, 0.42);
+      color: #fff;
     }
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #d32f2f, #820e0e);
+    }
+
+    /* Dividers */
+    .divider {
+      display: block;
+      width: 92%;
+      max-width: 580px;
+      margin: 26px auto;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+    }
+
+    /* Cards */
     .card {
-      margin-top: 16px;
-      padding: 18px 20px;
+      margin-bottom: 18px;
+      padding: 22px;
       background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
     }
-    .card h2 {
-      font-size: 14px;
+    .card-hdr {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
       color: var(--crimson-bright);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .card ul {
+
+    /* Player Controls Showcase */
+    .controls-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+      padding: 14px 10px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(198, 40, 40, 0.25);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .controls-strip img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .controls-strip img:hover { transform: scale(1.15); }
+
+    /* Screenshot Carousel */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(135px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--crimson) transparent;
+    }
+    .screens-grid img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .screens-grid img:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 68, 68, 0.55);
+    }
+
+    /* Tabs & Steps */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.48);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-soft);
+    }
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #c62828, #6e0c0c);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .steps {
       list-style: none;
+      counter-reset: step;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
+      gap: 11px;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: var(--muted);
     }
-    .card li strong { color: var(--text); }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 30px;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(183, 28, 28, 0.25);
+      border: 1px solid rgba(255, 68, 68, 0.45);
+      color: var(--crimson-bright);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .steps li strong { color: var(--bone); }
+    .steps a { color: var(--crimson-bright); text-decoration: none; font-weight: 500; }
+
+    /* Feature List */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .feat-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .feat-item svg { flex-shrink: 0; color: var(--crimson-bright); margin-top: 2px; }
+    .feat-item strong { display: block; color: var(--bone); margin-bottom: 2px; font-size: 13.5px; }
+
+    /* Source Box */
     .source-box {
       margin-top: 10px;
       display: flex;
@@ -134,145 +394,191 @@
     }
     .source-input {
       flex: 1;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
+      padding: 11px 12px;
+      color: var(--bone);
       font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .copy-btn {
-      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(198, 40, 40, 0.25);
+      background: rgba(183, 28, 28, 0.28);
       color: #fff;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    .footer {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12.5px;
-      color: var(--muted);
+
+    /* Smoke Banner Footer */
+    .smoke-footer {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 22px;
     }
-    .footer a { color: var(--crimson-bright); text-decoration: none; }
-    .tabs {
+    .smoke-footer img { display: block; width: 100%; height: auto; }
+    .footer-links {
       display: flex;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #c62828, #7f1010);
-      color: #fff;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .steps {
-      list-style: none;
-      counter-reset: step;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-    .steps li {
-      counter-increment: step;
-      position: relative;
-      padding-left: 28px;
-    }
-    .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 0;
-      top: 1px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(198, 40, 40, 0.28);
-      border: 1px solid rgba(255, 82, 82, 0.45);
-      color: var(--crimson-bright);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+      font-size: 13px;
     }
-    .steps li strong { color: var(--text); }
-    .steps a { color: var(--crimson-bright); text-decoration: none; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--crimson-bright); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #install-drawer {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #install-drawer.open {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
-  <div class="overlay"></div>
-  <main class="wrap">
-    <section class="hero">
-      <img class="icon" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" alt="YTMusicPro" />
-      <h1>YTMusicPro</h1>
-      <span class="badge">v1.0.0 • iOS Sideload</span>
-      <div id="device-banner" style="margin-top:12px;padding:9px 12px;border-radius:11px;font-size:12.5px;line-height:1.4;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text);"></div>
-      <p class="sub">Ad-free YouTube Music with Background Playback, SponsorBlock, 5-way Theme Mode, and In-App Update Tracker.</p>
+  <div class="ambient-overlay"></div>
 
-      <div id="click-tip" style="display:none;margin-top:12px;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.45;background:rgba(198,40,40,0.2);border:1px solid rgba(255,82,82,0.45);color:#fff;"></div>
+  <main class="container">
+    <div class="banner-wrap reveal">
+      <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner.png" alt="YTMusicPro Banner" />
+    </div>
+
+    <section class="hero reveal">
+      <img class="app-icon" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/app_icon.png" alt="YTMusicPro Icon" />
+
+      <div>
+        <div class="blood-title-wrap">
+          <h1 class="blood-title">YTMusicPro</h1>
+          <svg class="blood-drips" viewBox="0 0 240 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 0 H230" stroke="#7f0d0d" stroke-width="2" stroke-linecap="round"/>
+            <path class="drip-anim" d="M36 0 C36 9 32 14 36 20 C40 14 38 9 38 0 Z" fill="#9e1111"/>
+            <path class="drip-anim-2" d="M92 0 C92 7 89 11 92 15 C95 11 94 7 94 0 Z" fill="#b71c1c"/>
+            <path class="drip-anim" d="M148 0 C148 10 143 16 148 23 C153 16 150 10 150 0 Z" fill="#8e0e0e"/>
+            <path class="drip-anim-2" d="M198 0 C198 6 195 10 198 14 C201 10 200 6 200 0 Z" fill="#b71c1c"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        v1.0.0 • Dark Crimson iOS Edition
+      </div>
+
+      <p class="sub">Ad-free YouTube Music for iOS with Background Playback, SponsorBlock, 5-way Theme Mode, and an In-App Update Tracker.</p>
 
       <div class="buttons">
-        <a class="btn primary ios-scheme" data-app="SideStore" href="sidestore://source?url=https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json">
-          Install with SideStore
-        </a>
-        <a class="btn ios-scheme" data-app="AltStore" href="altstore://source?url=https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json">
-          Install with AltStore
-        </a>
-        <a class="btn ios-scheme" data-app="TrollStore" href="apple-magnifier://install?url=https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa">
-          Install with TrollStore
-        </a>
+        <button id="open-installer" class="btn primary" type="button" onclick="revealInstaller()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install YTMusicPro</span>
+        </button>
         <a class="btn" href="https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa">
-          Download YTMusicPro.ipa
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>Download YTMusicPro.ipa</span>
         </a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>AltStore / SideStore Source URL</h2>
-      <p style="font-size:13px;color:var(--muted);">Copy and paste this into Sources for automatic updates:</p>
-      <div class="source-box">
-        <input id="src" class="source-input" readonly value="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json" />
-        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('src').value);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+    <div id="install-drawer">
+      <section class="card" style="margin-top:18px;border-color:var(--border);">
+        <div class="card-hdr">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Choose Install Method
+        </div>
+        <div id="device-banner" class="status-pill" style="margin-top:0;"></div>
+        <div id="click-tip" class="click-tip"></div>
+        <div class="buttons" style="margin-top:16px;">
+          <a class="btn primary ios-scheme" data-app="SideStore" href="sidestore://source?url=https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Install with SideStore</span>
+          </a>
+          <a class="btn ios-scheme" data-app="AltStore" href="altstore://source?url=https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Install with AltStore</span>
+          </a>
+          <a class="btn ios-scheme" data-app="TrollStore" href="apple-magnifier://install?url=https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Install with TrollStore</span>
+          </a>
+        </div>
+      </section>
+
+    <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_pentagram.png" alt="" />
+
+    <section class="card reveal">
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Theme &amp; Screenshots
+      </div>
+      <div class="controls-strip">
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/shuffle.png" alt="Shuffle" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/prev.png" alt="Previous" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/pause.png" alt="Pause" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/next.png" alt="Next" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/repeat.png" alt="Repeat" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/like.png" alt="Like" />
+      </div>
+      <div class="screens-grid">
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn1.png" alt="Account" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn2.png" alt="Settings" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn3.png" alt="Theme Modes" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn4.png" alt="Dark Crimson" />
+        <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/scrn5.png" alt="Custom AMOLED" />
       </div>
     </section>
 
     <section class="card">
-      <h2>First-Time Setup (Free Apple ID • No PC After)</h2>
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        First-Time Setup (Free Apple ID • No PC After)
+      </div>
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('mac', this)">macOS</button>
-        <button class="tab-btn" onclick="switchTab('win', this)">Windows</button>
+        <button class="tab-btn active" onclick="switchTab('mac', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          macOS
+        </button>
+        <button class="tab-btn" onclick="switchTab('win', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+          Windows
+        </button>
       </div>
 
       <div id="tab-mac" class="tab-panel active">
         <ol class="steps">
           <li>Install <a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank">WireGuard</a> on your iPhone from the App Store and import <strong>SideStore.conf</strong> from <a href="https://sidestore.io/" target="_blank">sidestore.io</a>.</li>
           <li>On your Mac, download <a href="https://sidestore.io/" target="_blank">SideStore</a> (AltServer + SideStore.ipa) and connect your iPhone via USB.</li>
-          <li>Hold <strong>Option (⌥)</strong> and click AltServer → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong> using your free Apple ID.</li>
+          <li>Hold <strong>Option</strong> and click AltServer → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong> using your free Apple ID.</li>
           <li>Generate your pairing file on Mac using SideStore's pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
         </ol>
       </div>
 
@@ -282,45 +588,137 @@
           <li>On Windows, install <strong>iTunes</strong> and <strong>iCloud</strong> (from Apple's site, not Microsoft Store), plus <a href="https://sidestore.io/" target="_blank">SideStore</a> (AltServer + SideStore.ipa).</li>
           <li>Connect your iPhone via USB, hold <strong>Shift</strong>, click AltServer in the system tray → <strong>Sideload .ipa</strong> → select <strong>SideStore.ipa</strong>.</li>
           <li>Generate your pairing file with SideStore's Windows pairing tool and import it into SideStore on your iPhone.</li>
-          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above!</li>
+          <li>Connect to <strong>Wi-Fi</strong>, turn on the <strong>SideStore</strong> tunnel in WireGuard, open SideStore, sign in with your Apple ID, and tap <strong>Install with SideStore</strong> above.</li>
         </ol>
       </div>
     </section>
 
     <section class="card">
-      <h2>Auto-Refresh Every 7 Days (iPhone Shortcuts)</h2>
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Auto-Refresh Every 7 Days (iPhone Shortcuts)
+      </div>
       <ol class="steps">
         <li>Open Apple's <strong>Shortcuts</strong> app → <strong>Automation</strong> → <strong>+</strong> → <strong>New Automation</strong>.</li>
         <li>Choose <strong>Charger (Is Connected)</strong> or <strong>Time of Day</strong> (e.g., 3:00 AM every 3 days) and select <strong>Run Immediately</strong>.</li>
         <li>Add action: <strong>Set VPN</strong> → Turn <strong>WireGuard (SideStore) On</strong>.</li>
         <li>Add action: <strong>SideStore</strong> → <strong>Refresh All Apps</strong> (requires Wi-Fi).</li>
-        <li><em>(Optional)</em> Add <strong>Wait 30 seconds</strong> → <strong>Set VPN (WireGuard Off)</strong>. Your apps will now auto-refresh and auto-update over Wi-Fi!</li>
+        <li><em>(Optional)</em> Add <strong>Wait 30 seconds</strong> → <strong>Set VPN (WireGuard Off)</strong>. Your apps will auto-refresh and auto-update over Wi-Fi.</li>
       </ol>
     </section>
 
     <section class="card">
-      <h2>Included Features</h2>
-      <ul>
-        <li><strong>Ad-Free &amp; Background Playback</strong> — Enabled by default.</li>
-        <li><strong>SponsorBlock</strong> — Auto-skips non-music segments.</li>
-        <li><strong>5-Way Theme Mode</strong> — Dark Crimson, Custom AMOLED, AMOLED, Dark, Light.</li>
-        <li><strong>In-App Update Checker</strong> — Notifies when new releases drop.</li>
-      </ul>
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        AltStore / SideStore Source URL
+      </div>
+      <p style="font-size:13px;color:var(--muted);">Copy and paste into Sources for automatic app updates:</p>
+      <div class="source-box">
+        <input id="src" class="source-input" readonly value="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/apps.json" />
+        <button class="copy-btn" onclick="copySource(this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+    </section>
+    </div>
+
+    <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_pentagram.png" alt="" />
+
+    <section class="card reveal">
+      <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Features Enabled by Default
+      </div>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <div><strong>Ad-Free Playback</strong>Blocks audio/video ads, promos, and Premium upsells.</div>
+        </div>
+        <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <div><strong>Background Playback</strong>Listen with the screen locked or in other apps.</div>
+        </div>
+        <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          <div><strong>SponsorBlock</strong>Auto-skips non-music segments during tracks.</div>
+        </div>
+        <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <div><strong>5-Way Theme Mode</strong>Dark Crimson, Custom AMOLED, AMOLED, Dark, Light.</div>
+        </div>
+      </div>
     </section>
 
-    <footer class="footer">
-      <a href="https://github.com/manuamarnath/YTMusicPro">GitHub</a> ·
-      <a href="https://manuamarnath.co.in/">Website</a> ·
-      <a href="https://www.instagram.com/m__a__n_.u">Instagram</a> ·
-      <a href="https://x.com/mcrazymanu">X</a>
+    <img class="divider reveal" src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/divider_line.png" alt="" />
+
+    <div class="smoke-footer reveal">
+      <img src="https://raw.githubusercontent.com/manuamarnath/YTMusicPro/main/Resources/banner_smoke.jpg" alt="YTMusicPro" />
+    </div>
+
+    <footer class="footer-links reveal">
+      <a href="https://github.com/manuamarnath/YTMusicPro" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://manuamarnath.co.in/" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Website
+      </a>
+      <a href="https://www.instagram.com/m__a__n_.u" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://x.com/mcrazymanu" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+        X
+      </a>
     </footer>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
+    let lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    function revealInstaller() {
+      const drawer = document.getElementById('install-drawer');
+      if (!drawer.classList.contains('open')) {
+        drawer.style.display = 'block';
+        requestAnimationFrame(() => drawer.classList.add('open'));
+      }
+      setTimeout(() => {
+        if (lenis) lenis.scrollTo('#install-drawer', { offset: -12 });
+        else drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
     function switchTab(os, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.getElementById('tab-' + os).classList.add('active');
+    }
+
+    function copySource(btn) {
+      navigator.clipboard.writeText(document.getElementById('src').value);
+      const span = btn.querySelector('span');
+      span.textContent = 'Copied';
+      setTimeout(() => { span.textContent = 'Copy'; }, 1500);
     }
 
     (function detectPlatform() {
@@ -332,13 +730,16 @@
       const tip = document.getElementById('click-tip');
       const schemeBtns = document.querySelectorAll('.ios-scheme');
 
+      const phoneSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
+      const deskSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+
       if (isIOS) {
-        banner.innerHTML = '📱 <strong>iPhone / iPad detected</strong> — Tap <strong>Install with SideStore</strong> below (or complete First-Time Setup first if you don\'t have SideStore yet).';
+        banner.innerHTML = phoneSvg + '<span><strong>iPhone / iPad detected</strong> — Tap <strong>Install with SideStore</strong> below, or complete First-Time Setup first.</span>';
         schemeBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             setTimeout(() => {
               tip.style.display = 'block';
-              tip.innerHTML = 'If <strong>' + btn.dataset.app + '</strong> didn\'t open, make sure it\'s installed on your iPhone first — or copy the Source URL below and paste it into <strong>Sources → +</strong>.';
+              tip.innerHTML = 'If <strong>' + btn.dataset.app + '</strong> did not open, install it first or copy the Source URL below into <strong>Sources</strong>.';
             }, 900);
           });
         });
@@ -347,14 +748,15 @@
         if (isWin) switchTab('win', document.querySelectorAll('.tab-btn')[1]);
         else if (isMac) switchTab('mac', document.querySelectorAll('.tab-btn')[0]);
 
-        banner.innerHTML = '💻 <strong>' + osLabel + ' detected</strong> — Follow the setup tab below first, then open this page on your iPhone to 1-tap install.';
+        banner.innerHTML = deskSvg + '<span><strong>' + osLabel + ' detected</strong> — Complete the setup tab below first, then open this page on your iPhone to 1-tap install.</span>';
         schemeBtns.forEach(btn => {
-          btn.style.opacity = '0.6';
-          btn.innerHTML = btn.innerText + ' <span style="font-size:11px;opacity:0.8;">(iPhone Only)</span>';
+          btn.style.opacity = '0.62';
+          const span = btn.querySelector('span');
+          if (span) span.innerHTML += ' <small style="opacity:0.75;font-weight:500;">(iPhone Only)</small>';
           btn.addEventListener('click', e => {
             e.preventDefault();
             tip.style.display = 'block';
-            tip.innerHTML = '<strong>' + btn.dataset.app + '</strong> only opens on an iPhone/iPad that already has it installed. Use <strong>Download YTMusicPro.ipa</strong> below for Sideloadly, or follow the <strong>' + osLabel + '</strong> SideStore setup!';
+            tip.innerHTML = '<strong>' + btn.dataset.app + '</strong> only opens on an iPhone/iPad with the app installed. Use <strong>Download YTMusicPro.ipa</strong> below, or follow the <strong>' + osLabel + '</strong> SideStore setup.';
           });
         });
       }
