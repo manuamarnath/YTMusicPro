@@ -29,6 +29,11 @@
 | :---: | :---: | :---: |
 | <img src="Resources/app_icon.png" width="120" /> | <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/shuffle.png" width="44" /> <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/prev.png" width="44" /> <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/pause.png" width="44" /> <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/next.png" width="44" /> <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/repeat.png" width="44" /> <img src="layout/Library/Application%20Support/YTMusicPro.bundle/icons/player/like.png" width="44" /> | <img src="Resources/bg_texture.jpg" width="90" /> |
 
+## Screenshots
+| Account | Settings | Theme Modes | Dark Crimson | Custom AMOLED |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="Resources/scrn1.png" width="150" /> | <img src="Resources/scrn2.png" width="150" /> | <img src="Resources/scrn3.png" width="150" /> | <img src="Resources/scrn4.png" width="150" /> | <img src="Resources/scrn5.png" width="150" /> |
+
 <p align="center">
   <img src="Resources/divider_line.png" alt="Divider" width="85%" />
 </p>
