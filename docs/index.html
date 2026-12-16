@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>YTMusicPro — Ad-Free YouTube Music IPA (iPhone) &amp; APK (Android)</title>
   <meta name="description" content="Download YTMusicPro — ad-free YouTube Music IPA for iPhone &amp; iOS and YouTube Music Mod/ReVanced APK for Android. Enjoy background playback, SponsorBlock, Return YouTube Dislike, 5-Band EQ, synced lyrics, and Dark Crimson / AMOLED themes." />
-  <meta name="keywords" content="YouTube Music IPA, YouTube Music APK, YouTube Music Mod APK, YouTube Music ReVanced APK, YouTube Music Premium IPA, YouTube Music Premium APK, YouTube Music iPhone, YouTube Music ad free iOS, YouTube Music ad free Android, YTMusicPro, RVX Music APK, SideStore YouTube Music, AltStore YouTube Music, SponsorBlock, ReVanced GmsCore" />
+  <meta name="keywords" content="YouTube Music IPA, YouTube Music APK, YouTube Music ReVanced APK, YouTube Music Mod APK, YouTube Music Premium IPA, YouTube Music Premium APK, YouTube Music iPhone, YouTube Music ad free iOS, YouTube Music ad free Android, YouTube Music background play APK, YouTube Music video quality iOS, YouTube Music PiP iPhone, RVX Music APK, YTMusicUltimate IPA, uYouEnhanced YouTube Music, SideStore YouTube Music, AltStore YouTube Music, Sideloadly YouTube Music, TrollStore YouTube Music, ReVanced GmsCore, SponsorBlock YouTube Music, YTMusicPro" />
   <meta name="author" content="manuamarnath" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="google-site-verification" content="ENSUBCJwCnkXd1gSRH3oKkGSt275ybZbLOP0vB_eZVI" />
@@ -120,6 +120,38 @@
               "@type": "Answer",
               "text": "Download YTMusicPro.apk from the Android release button and install ReVanced GmsCore (MicroG) for Google account sign-in — no root required."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch to video playback and pick 1080p or 720p video quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. YTMusicPro unlocks Audio/Video switching, an in-player Video Quality selector (Auto, 360p, 480p, 720p, 1080p), Picture-in-Picture (PiP), and landscape video mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download songs for offline listening?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On iOS, YTMusicPro includes a built-in .m4a audio and cover art downloader that embeds artist and title metadata tags directly into the file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is YTMusicPro open source and safe to install?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both the iOS and Android repositories are 100% open source under GPL-3.0 on GitHub, with reproducible builds and background telemetry blocked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I update YTMusicPro without losing settings or downloads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install the new IPA or APK directly over your existing app (do not uninstall first). SideStore/AltStore source feeds and the in-app Update Checker keep all preferences and downloads intact."
+            }
           }
         ]
       },
@@ -173,22 +205,100 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 24px 20px 72px;
     }
 
     /* Main Hero Card with Banner Background */
     .hero {
       text-align: center;
-      padding: 42px 22px 32px;
+      padding: 42px 24px 34px;
       background:
         linear-gradient(180deg, rgba(8, 4, 4, 0.42) 0%, rgba(10, 5, 5, 0.86) 62%, rgba(8, 4, 4, 0.96) 100%),
         url("./assets/banner.webp") center/cover no-repeat;
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(183, 28, 28, 0.2);
       overflow: hidden;
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-preview {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .hero {
+        text-align: left;
+        padding: 48px 46px;
+        background:
+          linear-gradient(90deg, rgba(8, 4, 4, 0.92) 0%, rgba(10, 5, 5, 0.78) 55%, rgba(8, 4, 4, 0.65) 100%),
+          url("./assets/banner.webp") center/cover no-repeat;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero-main {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero .sub {
+        margin: 14px 0 0;
+      }
+      .hero .mini-player {
+        margin: 20px 0 0;
+      }
+      .hero .buttons {
+        margin: 20px 0 0;
+        max-width: 460px;
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero .buttons .btn:first-child {
+        grid-column: 1 / -1;
+      }
+      .hero .blood-drips {
+        margin: -4px 0 0;
+      }
+      .hero-preview {
+        display: flex;
+        justify-content: center;
+      }
+      .phone-frame {
+        width: 258px;
+        padding: 9px;
+        border-radius: 36px;
+        background: linear-gradient(145deg, #2b1414, #0a0606);
+        border: 1.5px solid rgba(255, 68, 68, 0.4);
+        box-shadow: 0 28px 65px rgba(0, 0, 0, 0.9), 0 0 45px rgba(183, 28, 28, 0.28);
+        transform: rotate(1.5deg);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .phone-frame:hover {
+        transform: rotate(0deg) translateY(-4px);
+      }
+      .phone-frame img {
+        display: block;
+        width: 100%;
+        border-radius: 28px;
+      }
+      .feat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .faq-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .screens-grid {
+        grid-template-columns: repeat(5, 1fr);
+        overflow-x: visible;
+      }
     }
     .app-icon {
       width: 94px;
@@ -730,61 +840,71 @@
 
   <main class="container">
     <section class="hero reveal">
-      <img class="app-icon" src="./assets/app_icon.webp" alt="YTMusicPro Icon" />
+      <div class="hero-grid">
+        <div class="hero-main">
+          <img class="app-icon" src="./assets/app_icon.webp" alt="YTMusicPro Icon" />
 
-      <div>
-        <div class="blood-title-wrap">
-          <h1 class="blood-title">YTMusicPro</h1>
-          <svg class="blood-drips" viewBox="0 0 240 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10 0 H230" stroke="#7f0d0d" stroke-width="2" stroke-linecap="round"/>
-            <path class="drip-anim" d="M36 0 C36 9 32 14 36 20 C40 14 38 9 38 0 Z" fill="#9e1111"/>
-            <path class="drip-anim-2" d="M92 0 C92 7 89 11 92 15 C95 11 94 7 94 0 Z" fill="#b71c1c"/>
-            <path class="drip-anim" d="M148 0 C148 10 143 16 148 23 C153 16 150 10 150 0 Z" fill="#8e0e0e"/>
-            <path class="drip-anim-2" d="M198 0 C198 6 195 10 198 14 C201 10 200 6 200 0 Z" fill="#b71c1c"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="badge">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        v1.0.5 • Dark Crimson iOS Edition
-      </div>
-
-      <p class="sub">Ad-free YouTube Music for <strong>iPhone (.ipa)</strong> and <strong>Android (.apk)</strong> with Background Playback, SponsorBlock, 5-Band EQ, Synced Lyrics, and Dark Crimson / AMOLED Themes.</p>
-
-      <div id="mini-player" class="mini-player">
-        <div class="mini-row">
-          <button id="audio-toggle" class="mini-btn" type="button" onclick="toggleAudio()" aria-label="Play or mute audio">
-            <svg id="audio-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </button>
-          <div class="mini-meta">
-            <div class="mini-title">Enigma — Sadness</div>
-            <div id="audio-label" class="mini-sub">Click to play • Loop</div>
+          <div>
+            <div class="blood-title-wrap">
+              <h1 class="blood-title">YTMusicPro</h1>
+              <svg class="blood-drips" viewBox="0 0 240 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 0 H230" stroke="#7f0d0d" stroke-width="2" stroke-linecap="round"/>
+                <path class="drip-anim" d="M36 0 C36 9 32 14 36 20 C40 14 38 9 38 0 Z" fill="#9e1111"/>
+                <path class="drip-anim-2" d="M92 0 C92 7 89 11 92 15 C95 11 94 7 94 0 Z" fill="#b71c1c"/>
+                <path class="drip-anim" d="M148 0 C148 10 143 16 148 23 C153 16 150 10 150 0 Z" fill="#8e0e0e"/>
+                <path class="drip-anim-2" d="M198 0 C198 6 195 10 198 14 C201 10 200 6 200 0 Z" fill="#b71c1c"/>
+              </svg>
+            </div>
           </div>
-          <div class="synchro-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
+
+          <div class="badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            v1.0.5 • Dark Crimson iOS &amp; Android Edition
+          </div>
+
+          <p class="sub">Ad-free YouTube Music for <strong>iPhone (.ipa)</strong> and <strong>Android (.apk)</strong> with Background Playback, SponsorBlock, 5-Band EQ, Synced Lyrics, and Dark Crimson / AMOLED Themes.</p>
+
+          <div id="mini-player" class="mini-player">
+            <div class="mini-row">
+              <button id="audio-toggle" class="mini-btn" type="button" onclick="toggleAudio()" aria-label="Play or mute audio">
+                <svg id="audio-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <div class="mini-meta">
+                <div class="mini-title">Enigma — Sadness</div>
+                <div id="audio-label" class="mini-sub">Click to play • Loop</div>
+              </div>
+              <div class="synchro-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="synchro-track" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button id="open-installer" class="btn primary" type="button" onclick="revealInstaller()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Install YTMusicPro</span>
+            </button>
+            <a id="hero-download-ipa" class="btn" href="https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span>Download .ipa (iOS)</span>
+            </a>
+            <a id="hero-download-apk" class="btn" href="https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Download .apk (Android)</span>
+            </a>
           </div>
         </div>
-        <div class="synchro-track" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-      </div>
 
-      <div class="buttons">
-        <button id="open-installer" class="btn primary" type="button" onclick="revealInstaller()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Install YTMusicPro</span>
-        </button>
-        <a id="hero-download-ipa" class="btn" href="https://github.com/manuamarnath/YTMusicPro/releases/latest/download/YTMusicPro.ipa">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <span>Download YTMusicPro.ipa (iOS)</span>
-        </a>
-        <a id="hero-download-apk" class="btn" href="https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>Download YTMusicPro.apk (Android)</span>
-        </a>
+        <div class="hero-preview">
+          <div class="phone-frame">
+            <img src="./assets/scrn4.webp" alt="YTMusicPro Dark Crimson Player Preview" />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -945,8 +1065,16 @@
           <div><strong>Privacy &amp; Clean Share Links</strong>Blocks background telemetry (log_event) and strips ?si= tracking from URLs.</div>
         </div>
         <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <div><strong>Video Playback, Quality &amp; PiP</strong>Audio/Video switch, 360p–1080p in-player Video Quality picker, Picture-in-Picture, and Landscape mode.</div>
+        </div>
+        <div class="feat-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <div><strong>Offline Audio &amp; Cover Downloads</strong>Save .m4a tracks with embedded title/artist metadata and album artwork locally.</div>
+        </div>
+        <div class="feat-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <div><strong>Synced Lyrics, RYD &amp; PiP</strong>Real-time LRCLIB .lrc lyrics, Return YouTube Dislike, PiP, Sleep Timer, and Stream Quality.</div>
+          <div><strong>Synced Lyrics, RYD &amp; Sleep Timer</strong>Real-time LRCLIB .lrc lyrics with tap-to-seek, Return YouTube Dislike, and 10s fade-out timer.</div>
         </div>
       </div>
     </section>
@@ -956,7 +1084,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Frequently Asked Questions
       </div>
-      <div class="feat-grid">
+      <div class="feat-grid faq-grid">
         <div class="feat-item">
           <div><strong>Does this require a jailbreak?</strong>No. YTMusicPro is packaged as a sideloadable iOS IPA for stock iPhones via SideStore, AltStore, Sideloadly, or TrollStore.</div>
         </div>
@@ -971,6 +1099,18 @@
         </div>
         <div class="feat-item">
           <div><strong>How do I install on Android?</strong>Download YTMusicPro.apk and install ReVanced GmsCore (MicroG) for non-root Google sign-in.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>Can I play music videos &amp; set 1080p?</strong>Yes. Switch to Video anytime, pick 360p–1080p quality in-player, and use PiP or Landscape mode.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>Can I download songs offline?</strong>Yes. Save .m4a audio and cover art with embedded artist/title tags directly inside the app.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>Is YTMusicPro open source &amp; safe?</strong>Yes. Both iOS and Android repos are 100% open-source (GPL-3.0) with background telemetry blocked.</div>
+        </div>
+        <div class="feat-item">
+          <div><strong>How do I update without losing data?</strong>Install the new IPA or APK directly over the existing app—never uninstall first.</div>
         </div>
       </div>
     </section>

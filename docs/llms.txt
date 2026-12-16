@@ -15,6 +15,7 @@
 - **Ad-Free Playback**: Blocks audio ads, video ads, and Premium upsell prompts.
 - **Background Playback**: Plays audio with the screen locked or while switching apps.
 - **SponsorBlock**: Automatically skips non-music segments (`music_offtopic`) via SponsorBlock API.
+- **Video Playback & Stream Quality**: Audio/Video toggle, in-player 360p–1080p Video Quality selector, High/Normal/Low Audio Quality, Picture-in-Picture (PiP), and Landscape video mode.
 - **5-Way Theme Mode & Accent Picker**: Dark Crimson, Custom AMOLED, AMOLED (Pitch Black `#000000`), Dark, and Light + 5 custom accent colors.
 - **5-Band Graphic EQ & Crossfade**: Presets (Flat, Bass Boost, Metal/Rock, Vocal, Late Night, Custom) and 2s–8s track crossfade.
 - **Notch & Dynamic Island Customization**: Pulsing accent glow, mini equalizer & track marquee, and Hide Home Indicator.
