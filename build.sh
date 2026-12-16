@@ -34,6 +34,19 @@ if [[ -n "$APP_DIR" ]]; then
   /usr/libexec/PlistBuddy -c "Delete :UILaunchScreen" "$APP_DIR/Info.plist" 2>/dev/null || true
   /usr/libexec/PlistBuddy -c "Add :UILaunchScreen dict" "$APP_DIR/Info.plist"
   /usr/libexec/PlistBuddy -c "Add :UILaunchScreen:UIImageName string YTMProLaunchIcon" "$APP_DIR/Info.plist"
+
+  echo "==> Replacing in-app splash & top-left Music header logos..."
+  [[ -f "$APP_DIR/logo_youtube_music_2024_q4_color60x60@2x.png" ]] && cp "$APP_DIR/YTMProLaunchIcon.png" "$APP_DIR/logo_youtube_music_2024_q4_color60x60@2x.png"
+  if [[ -f "$APP_DIR/logo_youtube_music_2024_q4_color76x76@2x~ipad.png" ]]; then
+    sips -z 152 152 Resources/app_icon.png --out "$APP_DIR/logo_youtube_music_2024_q4_color76x76@2x~ipad.png" >/dev/null
+  fi
+  find "$APP_DIR" -name "ytm-logo-white-ringo2.png" -exec cp Resources/header_logo_1x.png {} \;
+  find "$APP_DIR" -name "ytm-logo-white-ringo2@2x.png" -exec cp Resources/header_logo_2x.png {} \;
+  find "$APP_DIR" -name "ytm-logo-white-ringo2@3x.png" -exec cp Resources/header_logo_3x.png {} \;
+  find "$APP_DIR" -name "ytm-logo-white-ringo3.png" -exec sips -z 26 26 Resources/app_icon.png --out {} \; >/dev/null
+  find "$APP_DIR" -name "ytm-logo-white-ringo3@2x.png" -exec sips -z 52 52 Resources/app_icon.png --out {} \; >/dev/null
+  find "$APP_DIR" -name "ytm-logo-white-ringo3@3x.png" -exec sips -z 78 78 Resources/app_icon.png --out {} \; >/dev/null
+
   (cd "$TMP_DIR" && zip -qr "$OLDPWD/YTMusicPro.ipa" Payload)
 fi
 rm -rf "$TMP_DIR"

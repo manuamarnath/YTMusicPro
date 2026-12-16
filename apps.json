@@ -20,6 +20,13 @@
       ],
       "versions": [
         {
+          "version": "1.0.3",
+          "date": "2026-12-16",
+          "localizedDescription": "v1.0.3: 5-Band Graphic EQ, Crossfade, Notch/Dynamic Island Glow & Ticker, Hide Home Indicator, Spinning Vinyl, Swipe Gestures, Accent Color Picker, Custom Splash & YTMusicPro Header Logo.",
+          "downloadURL": "https://github.com/manuamarnath/YTMusicPro/releases/download/v1.0.3/YTMusicPro.ipa",
+          "size": 109325878
+        },
+        {
           "version": "1.0.2",
           "date": "2026-12-16",
           "localizedDescription": "v1.0.2: Stream Quality controls, Block Telemetry, Clean Share Links, PiP, Sleep Timer with Fade-Out, Synced Lyrics (LRCLIB), Return YouTube Dislike, Download Metadata, and Update Popup with Changelog.",

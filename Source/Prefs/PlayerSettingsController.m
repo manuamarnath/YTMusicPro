@@ -1,4 +1,5 @@
 #import "PlayerSettingsController.h"
+#import "EqualizerController.h"
 
 @implementation PlayerSettingsController
 
@@ -26,18 +27,20 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 6;
+    return 7;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) {
-        return 16;
+        return 19;
     } if (section == 2) {
         return 3;
     } if (section == 3) {
         return 2;
     } if (section == 4) {
         return 2;
+    } if (section == 6) {
+        return 3;
     } else {
         return 1;
     }
@@ -46,6 +49,7 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (section == 4) return @"Stream Quality";
     if (section == 5) return @"Sleep Timer";
+    if (section == 6) return @"Equalizer & Crossfade";
     return nil;
 }
 
@@ -85,7 +89,10 @@
             @{@"title": @"Auto-Skip Disliked", @"desc": @"Skip disliked tracks automatically", @"key": @"autoSkipDisliked"},
             @{@"title": @"Return YouTube Dislike", @"desc": @"Show community dislike counts", @"key": @"returnDislikes"},
             @{@"title": @"Synced Lyrics (LRCLIB)", @"desc": @"Real-time .lrc lyrics with tap-to-seek", @"key": @"syncedLyrics"},
-            @{@"title": @"Embed Download Metadata", @"desc": @"Write artist & title tags into .m4a", @"key": @"embedMetadata"}
+            @{@"title": @"Embed Download Metadata", @"desc": @"Write artist & title tags into .m4a", @"key": @"embedMetadata"},
+            @{@"title": @"Audio-Reactive Equalizer", @"desc": @"Animated accent equalizer bar on player", @"key": @"audioReactiveEq"},
+            @{@"title": @"Spinning Vinyl Mode", @"desc": @"Rotating circular album artwork on player", @"key": @"vinylMode"},
+            @{@"title": @"Player Swipe Gestures", @"desc": @"Swipe left/right to skip, double-tap sides to seek", @"key": @"playerGestures"}
         ];
 
         NSDictionary *data = settingsData[indexPath.row];
@@ -244,11 +251,54 @@
         return cell;
     }
 
+    if (indexPath.section == 6) {
+        if (indexPath.row == 0) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"eqBoolCell"];
+            cell.textLabel.text = @"Enable 5-Band Equalizer";
+            cell.detailTextLabel.text = @"Use preset or custom frequency bands";
+            cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
+            ABCSwitch *eqSwitch = [[NSClassFromString(@"ABCSwitch") alloc] init];
+            eqSwitch.onTintColor = [UIColor colorWithRed:220.0/255.0 green:42.0/255.0 blue:42.0/255.0 alpha:1.0];
+            [eqSwitch addTarget:self action:@selector(toggleEQSwitch:) forControlEvents:UIControlEventValueChanged];
+            eqSwitch.on = [YTMUltimateDict[@"eqEnabled"] boolValue];
+            cell.accessoryView = eqSwitch;
+            return cell;
+        }
+        if (indexPath.row == 1) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:@"eqConfigCell"];
+            cell.textLabel.text = @"Equalizer Presets & Bands";
+            NSArray *presets = @[@"Flat", @"Bass Boost", @"Metal / Rock", @"Vocal", @"Late Night", @"Custom"];
+            NSInteger pIdx = YTMUltimateDict[@"eqPreset"] ? [YTMUltimateDict[@"eqPreset"] integerValue] : 0;
+            cell.detailTextLabel.text = (pIdx >= 0 && pIdx < presets.count) ? presets[pIdx] : @"Flat";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cfCell"];
+        cell.textLabel.text = @"Crossfade";
+        UISegmentedControl *cfCtrl = [[UISegmentedControl alloc] initWithItems:@[@"Off", @"2s", @"4s", @"6s", @"8s"]];
+        BOOL cfOn = [YTMUltimateDict[@"crossfadeEnabled"] boolValue];
+        NSInteger cfDur = YTMUltimateDict[@"crossfadeDuration"] ? [YTMUltimateDict[@"crossfadeDuration"] integerValue] : 4;
+        NSArray *durs = @[@0, @2, @4, @6, @8];
+        NSUInteger idx = cfOn ? [durs indexOfObject:@(cfDur)] : 0;
+        cfCtrl.selectedSegmentIndex = (idx == NSNotFound) ? 0 : idx;
+        [cfCtrl addTarget:self action:@selector(crossfadeSelect:) forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = cfCtrl;
+        return cell;
+    }
+
     return cell;
 }
 
 - (BOOL)tableView:(UITableView *)tableView shouldHighlightRowAtIndexPath:(NSIndexPath *)indexPath {
-    return NO;
+    return (indexPath.section == 6 && indexPath.row == 1);
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 6 && indexPath.row == 1) {
+        YTMProEqualizerController *eqVC = [[YTMProEqualizerController alloc] init];
+        [self.navigationController pushViewController:eqVC animated:YES];
+    }
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 - (void)toggleSwitch:(UISwitch *)sender {
@@ -269,6 +319,9 @@
         @{@"key": @"returnDislikes"},
         @{@"key": @"syncedLyrics"},
         @{@"key": @"embedMetadata"},
+        @{@"key": @"audioReactiveEq"},
+        @{@"key": @"vinylMode"},
+        @{@"key": @"playerGestures"},
     ];
 
     NSDictionary *data = settingsData[sender.tag];
@@ -339,6 +392,24 @@
     NSArray *minsArr = @[@0, @15, @30, @45, @60];
     NSInteger mins = [minsArr[sender.selectedSegmentIndex] integerValue];
     [[NSNotificationCenter defaultCenter] postNotificationName:@"YTMProSetSleepTimer" object:nil userInfo:@{@"minutes": @(mins)}];
+}
+
+- (void)toggleEQSwitch:(UISwitch *)sender {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSMutableDictionary *dict = [NSMutableDictionary dictionaryWithDictionary:[defaults dictionaryForKey:@"YTMUltimate"]];
+    [dict setObject:@([sender isOn]) forKey:@"eqEnabled"];
+    [defaults setObject:dict forKey:@"YTMUltimate"];
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"YTMProEQUpdated" object:nil];
+}
+
+- (void)crossfadeSelect:(UISegmentedControl *)sender {
+    NSArray *durs = @[@0, @2, @4, @6, @8];
+    NSInteger dur = [durs[sender.selectedSegmentIndex] integerValue];
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSMutableDictionary *dict = [NSMutableDictionary dictionaryWithDictionary:[defaults dictionaryForKey:@"YTMUltimate"]];
+    [dict setObject:@(dur > 0) forKey:@"crossfadeEnabled"];
+    if (dur > 0) [dict setObject:@(dur) forKey:@"crossfadeDuration"];
+    [defaults setObject:dict forKey:@"YTMUltimate"];
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField {

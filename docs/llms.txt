@@ -13,7 +13,11 @@
 - **Ad-Free Playback**: Blocks audio ads, video ads, and Premium upsell prompts.
 - **Background Playback**: Plays audio with the screen locked or while switching apps.
 - **SponsorBlock**: Automatically skips non-music segments (`music_offtopic`) via SponsorBlock API.
-- **5-Way Theme Mode**: Switch between Dark Crimson (grunge texture + custom icons), Custom AMOLED, AMOLED (Pitch Black `#000000`), Dark, and Light.
+- **5-Way Theme Mode & Accent Picker**: Dark Crimson, Custom AMOLED, AMOLED (Pitch Black `#000000`), Dark, and Light + 5 custom accent colors.
+- **5-Band Graphic EQ & Crossfade**: Presets (Flat, Bass Boost, Metal/Rock, Vocal, Late Night, Custom) and 2s–8s track crossfade.
+- **Notch & Dynamic Island Customization**: Pulsing accent glow, mini equalizer & track marquee, and Hide Home Indicator.
+- **Player Visuals & Gestures**: Audio-reactive crimson equalizer bar, Spinning Vinyl mode, swipe Next/Prev, double-tap seek, PiP, and Sleep Timer with fade-out.
+- **Privacy & Synced Lyrics**: Blocks `log_event` telemetry, strips `?si=` tracking from shared links, adds LRCLIB synced `.lrc` lyrics, Return YouTube Dislike, and Stream Quality controls.
 - **Audio & Cover Art Downloader**: Export `.m4a` audio and cover artwork locally.
 - **In-App Update Tracker**: Checks GitHub Releases for newer versions and alerts the user.
 
