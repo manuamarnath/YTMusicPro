@@ -118,7 +118,7 @@
             "name": "How do I install YTMusicPro APK on Android without root?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download YTMusicPro.apk from the Android release button and install ReVanced GmsCore (MicroG) for Google account sign-in — no root required."
+              "text": "First download and install ReVanced GmsCore (MicroG) so YTMusicPro does not force-close on launch, then download and install YTMusicPro.apk from the Android release button and sign in with your Google account — no root required."
             }
           },
           {
@@ -987,6 +987,26 @@
 
     <section class="card">
       <div class="card-hdr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Android Installation (No Root)
+      </div>
+      <ol class="steps">
+        <li><strong>Install ReVanced GmsCore (Required First):</strong> Download and install <a href="https://github.com/ReVanced/GmsCore/releases/download/v0.3.13.3.250932/app.revanced.android.gms-250932006-user-signed.apk" target="_blank" rel="noopener">ReVanced GmsCore APK (v0.3.13.3)</a>. <em>YTMusicPro will force-close on launch if GmsCore is missing.</em></li>
+        <li><strong>Install YTMusicPro:</strong> Download and install <a href="https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk" target="_blank" rel="noopener">YTMusicPro.apk</a> (enable <em>Install unknown apps</em> if prompted).</li>
+        <li>Open <strong>YTMusicPro</strong> and sign in with your Google account via GmsCore.</li>
+      </ol>
+      <div class="buttons" style="margin-top:12px;">
+        <a class="btn primary" href="https://github.com/ReVanced/GmsCore/releases/download/v0.3.13.3.250932/app.revanced.android.gms-250932006-user-signed.apk">
+          <span>Download ReVanced GmsCore</span>
+        </a>
+        <a class="btn" href="https://github.com/manuamarnath/YTMusicPro-Android/releases/latest/download/YTMusicPro.apk">
+          <span>Download YTMusicPro.apk</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hdr">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         AltStore / SideStore Source URL
       </div>
@@ -1098,7 +1118,7 @@
           <div><strong>Can I switch to Pitch Black AMOLED?</strong>Yes. Choose Dark Crimson, Custom AMOLED, AMOLED (Pitch Black), Dark, or Light in Theme Settings.</div>
         </div>
         <div class="feat-item">
-          <div><strong>How do I install on Android?</strong>Download YTMusicPro.apk and install ReVanced GmsCore (MicroG) for non-root Google sign-in.</div>
+          <div><strong>How do I install on Android?</strong>Install <a href="https://github.com/ReVanced/GmsCore/releases/download/v0.3.13.3.250932/app.revanced.android.gms-250932006-user-signed.apk" target="_blank" rel="noopener" style="color:var(--crimson-bright);">ReVanced GmsCore (MicroG)</a> first (required so the app does not force-close), then install YTMusicPro.apk.</div>
         </div>
         <div class="feat-item">
           <div><strong>Can I play music videos &amp; set 1080p?</strong>Yes. Switch to Video anytime, pick 360p–1080p quality in-player, and use PiP or Landscape mode.</div>
@@ -1333,7 +1353,7 @@
       if (isAndroid) {
         if (apkBtn) apkBtn.classList.add('primary');
         if (ipaBtn) ipaBtn.style.display = 'none';
-        banner.innerHTML = phoneSvg + '<span><strong>Android detected</strong> — Tap <strong>Download YTMusicPro.apk</strong> above (also install <strong>ReVanced GmsCore</strong> for Google login).</span>';
+        banner.innerHTML = phoneSvg + '<span><strong>Android detected</strong> — Install <a href="https://github.com/ReVanced/GmsCore/releases/download/v0.3.13.3.250932/app.revanced.android.gms-250932006-user-signed.apk" style="color:#fff;text-decoration:underline;"><strong>ReVanced GmsCore</strong></a> first, then install <strong>YTMusicPro.apk</strong>.</span>';
         schemeBtns.forEach(btn => { btn.style.display = 'none'; });
       } else if (isIOS) {
         if (apkBtn) apkBtn.style.display = 'none';
