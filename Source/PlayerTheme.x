@@ -46,6 +46,7 @@ static void YTMProApplyOverlayIcon(UIButton *button, NSString *iconName, CGFloat
         if (sub.tag != 9095) {
             sub.hidden = YES;
             sub.alpha = 0.0;
+            sub.layer.opacity = 0.0f;
         }
     }
 
@@ -148,6 +149,27 @@ static void YTMProApplyOverlayIcon(UIButton *button, NSString *iconName, CGFloat
 }
 %end
 
+%hook UIButton
+- (void)layoutSubviews {
+    %orig;
+    UIView *overlay = [self viewWithTag:9095];
+    if (overlay) {
+        for (UIView *sub in self.subviews) {
+            if (sub.tag != 9095) {
+                sub.hidden = YES;
+                sub.alpha = 0.0;
+                sub.layer.opacity = 0.0f;
+            }
+        }
+        [self bringSubviewToFront:overlay];
+    }
+}
+%end
+
+@interface YTMPlayerControlsView (YTMProRefresh)
+- (void)ytmpro_refreshIconsSoon;
+@end
+
 %hook YTMPlayerControlsView
 %new
 - (void)ytmpro_refreshIconsSoon {
@@ -155,6 +177,13 @@ static void YTMProApplyOverlayIcon(UIButton *button, NSString *iconName, CGFloat
         [self setNeedsLayout];
         [self layoutIfNeeded];
     });
+}
+
+- (void)didMoveToWindow {
+    %orig;
+    if (self.window && isCustomPlayerThemeEnabled()) {
+        [self ytmpro_refreshIconsSoon];
+    }
 }
 
 - (void)layoutSubviews {
@@ -195,7 +224,7 @@ static void YTMProApplyOverlayIcon(UIButton *button, NSString *iconName, CGFloat
             [ppBtn addTarget:self action:@selector(ytmpro_refreshIconsSoon) forControlEvents:UIControlEventTouchUpInside];
         }
         NSString *a11y = ppBtn.accessibilityLabel.lowercaseString ?: @"";
-        BOOL isPlayingState = [a11y containsString:@"pause"] || ppBtn.isSelected;
+        BOOL isPlayingState = !([a11y containsString:@"pause"] || ppBtn.isSelected);
         YTMProApplyOverlayIcon(ppBtn, isPlayingState ? @"pause" : @"play", 1.0, 1.0);
     }
 
